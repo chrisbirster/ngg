@@ -1,7 +1,7 @@
 FROM node:24-alpine AS web
 WORKDIR /src
 RUN corepack enable
-COPY package.json pnpm-lock.yaml tsconfig.json vite.config.ts index.html ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.json vite.config.ts index.html ./
 RUN pnpm install --frozen-lockfile
 COPY src ./src
 COPY public ./public

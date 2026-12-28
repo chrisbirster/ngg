@@ -4,3 +4,7 @@ internal/web/dist/*
 ngg
 .env
 .DS_Store
+
+.build/
+.wrangler/
+.dev.vars*

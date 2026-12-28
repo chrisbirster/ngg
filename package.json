@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "packageManager": "pnpm@11.8.0",
-  "engines": { "node": ">=22.12.0" },
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "dev": "vite",
     "dev:api": "go run ./cmd/ngg",
@@ -13,19 +15,31 @@
     "test": "go test ./...",
     "build:web": "vite build",
     "build:server": "CGO_ENABLED=0 go build -trimpath ./cmd/ngg",
-    "verify": "pnpm typecheck && pnpm check:styles && pnpm build:web && pnpm test && pnpm build:server"
+    "verify": "pnpm typecheck && pnpm check:styles && pnpm build:web && pnpm test && pnpm build:server && pnpm verify:arcade",
+    "build:arcade": "vite build --config arcade/vite.config.ts",
+    "check:arcade": "tsc -p arcade && tsc -p worker && tsc -p test",
+    "db:arcade": "wrangler d1 migrations apply DB --local",
+    "dev:arcade": "pnpm build:arcade && pnpm db:arcade && wrangler dev --local --ip 127.0.0.1 --port 8787 --inspector-port 0",
+    "test:arcade": "pnpm build:arcade && node --experimental-strip-types --test test/*.test.ts",
+    "verify:arcade": "pnpm check:arcade && pnpm test:arcade && wrangler deploy --dry-run --outdir .build/worker"
   },
   "dependencies": {
-    "@solidjs/router": "next",
-    "@solidjs/web": "next",
+    "@solidjs/router": "2.0.1",
+    "@solidjs/web": "2.0.6",
     "@stylexjs/stylex": "0.19.0",
-    "solid-js": "next"
+    "solid-js": "2.0.6"
   },
   "devDependencies": {
-    "@solidjs/vite-plugin": "next",
+    "@cloudflare/workers-types": "5.20261223.1",
+    "@fontsource-variable/outfit": "6.0.0",
+    "@fontsource-variable/space-grotesk": "6.0.1",
+    "@solidjs/vite-plugin": "3.0.1",
     "@stylexjs/unplugin": "0.19.0",
+    "@tailwindcss/vite": "4.3.5",
     "@types/node": "^24.0.0",
+    "tailwindcss": "4.3.5",
     "typescript": "5.9.3",
-    "vite": "8.2.2"
+    "vite": "8.2.2",
+    "wrangler": "4.177.0"
   }
 }

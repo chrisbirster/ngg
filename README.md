@@ -2,9 +2,35 @@
 
 A creator-first browser game and video community inspired by the energy of classic web communities. NGG gives creators publishing, discovery, discussion, social features, an SDK, and an instant multiplayer arcade.
 
-The first featured game is **XO Arena Football**.
+## Try the Cloudflare arcade
 
-## Run locally
+The first Cloudflare game is Tic-Tac-Toe. Use Node 24 and pnpm 11.8.0 from the repository root.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm dev:arcade
+```
+
+Open [the local arcade](http://127.0.0.1:8787/arcade) and play the bot immediately.
+For a two-player match, choose **Play a friend**, copy the invite, and open it in
+a private window on the same machine. Select **Join game**. Play a few turns and
+reload either window to resume its seat. Both players choose **Rematch** to
+keep score and alternate who starts. The local server only listens on loopback.
+
+This preview uses a local D1 guest session and a Durable Object for each room.
+Guest access depends on the original browser cookie and room link. A guest
+session lasts 30 days, and rooms expire after seven days of inactivity.
+Restart the command after editing frontend assets. Run `pnpm verify:arcade`
+to typecheck, build, exercise the rules and test two clients against temporary
+local storage, then dry-run the Worker bundle. No Cloudflare account is needed.
+
+The [Cloudflare migration plan](docs/cloudflare-plan.md) describes these routes,
+the shared client for future StingJS apps and the boundaries with the existing
+portal. The local binding has no production database or domain attached.
+
+## Run the Go portal locally
+
+The first featured game in the existing portal is **XO Arena Football**.
 
 ```bash
 corepack enable

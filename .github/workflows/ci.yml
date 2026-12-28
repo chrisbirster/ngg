@@ -22,6 +22,7 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm check:styles
       - run: pnpm build:web
+      - run: pnpm verify:arcade
       - run: go test ./...
       - run: go build ./cmd/ngg
   docker:
