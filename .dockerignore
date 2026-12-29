@@ -1,3 +1,7 @@
 .git
 node_modules
 ngg
+
+.build
+.wrangler
+.dev.vars*

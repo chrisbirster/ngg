@@ -1,0 +1,105 @@
+.ng-draw {
+  max-width: 550px;
+  margin: auto;
+  text-align: center;
+  font:
+    600 15px/1.25 "Outfit Variable",
+    sans-serif;
+  color: #f3e6ff;
+  container-type: inline-size;
+}
+.ng-draw .dr-meta,
+.ng-draw .dr-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ng-draw .dr-meta {
+  justify-content: space-between;
+  font-size: clamp(12px, 3.75cqw, 14px);
+}
+.ng-draw .dr-title {
+  color: #ffe14a;
+  font: 400 clamp(23px, 7cqw, 32px)/1.15 Bangers;
+  letter-spacing: 0.045em;
+  margin: 10px 0;
+}
+.ng-draw .dr-tools {
+  justify-content: center;
+  margin-top: 10px;
+}
+.ng-draw svg {
+  width: 100%;
+  display: block;
+  background: #fff8ec;
+  box-shadow: 0 4px #150931;
+  border-radius: 12px;
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.ng-draw .dr-active {
+  touch-action: none;
+  cursor: crosshair;
+  user-select: none;
+}
+.ng-draw .dr-mask {
+  display: grid;
+  place-items: center;
+  padding: 40px 18px;
+  border-radius: 12px;
+  background: repeating-linear-gradient(135deg, #4a3375, #4a3375 9px, #442e6e 9px, #442e6e 18px);
+  font-weight: 700;
+  margin: 12px auto;
+}
+.ng-draw input,
+.ng-draw button {
+  min-height: 40px;
+  font-size: 15px;
+  border-radius: 9px;
+  padding: 6px 12px;
+  box-shadow: 0 3px #130924;
+}
+.ng-draw input {
+  flex: 1;
+  min-width: 0;
+  background: #130924;
+  border: 2px solid #634f98;
+  color: #fff;
+  font-size: 16px;
+}
+.ng-draw button {
+  background: #75f8e6;
+  color: #211334;
+  font-weight: 800;
+}
+.ng-draw .dr-soft,
+.ng-draw .dr-swap {
+  background: #534078;
+  color: #fff;
+}
+.ng-draw .dr-swap {
+  font-size: 14px;
+  min-height: 35px;
+}
+.ng-draw .dr-swatch {
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  border: 2px solid #f7cdff;
+}
+.ng-draw .dr-swatch[aria-pressed="true"] {
+  outline: 3px solid #ffde62;
+  outline-offset: 1px;
+}
+.ng-draw button:disabled {
+  opacity: 0.5;
+}
+.ng-draw .dr-feedback {
+  font-size: 14px;
+  margin-top: 12px;
+  color: #d9c8f4;
+}

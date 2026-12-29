@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ngg-arcade",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./.build/arcade",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ngg-arcade",
+      "database_id": "local-only",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "ngg-private-media-local" }],
+  "send_email": [{ "name": "EMAIL" }],
+  "durable_objects": {
+    "bindings": [{ "name": "ROOMS", "class_name": "ArcadeRoom" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ArcadeRoom"] }],
+  "triggers": { "crons": ["17 4 * * *"] }
+}
