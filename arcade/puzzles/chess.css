@@ -1,0 +1,139 @@
+.ng-chess {
+  container-type: inline-size;
+  text-align: center;
+  color: #fff;
+  font:
+    600 15px/1.25 "Outfit Variable",
+    sans-serif;
+}
+.ng-chess .ch-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  color: #e9d7ff;
+  font-size: clamp(12px, 3.7cqw, 15px);
+}
+.ng-chess .ch-restart,
+.ng-chess .ch-promote button {
+  background: #7dfbe9;
+  color: #211334;
+  border-radius: 9px;
+  font-weight: 800;
+  padding: 9px 14px;
+  white-space: nowrap;
+  box-shadow: 0 3px #100924;
+}
+.ng-chess .ch-turn {
+  font: 400 clamp(23px, 6cqw, 30px)/1.12 Bangers;
+  color: #ffe14a;
+  letter-spacing: 0.05em;
+  margin: 11px auto;
+}
+.ng-chess .ch-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  max-width: 440px;
+  margin: auto;
+  box-shadow:
+    0 0 0 3px #9879cf,
+    0 6px #130929;
+  border-radius: 6px;
+}
+.ng-chess .ch-cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  aspect-ratio: 1;
+  padding: 0;
+  color: #f2e9fc;
+  background: #654491;
+  font:
+    normal min(9cqw, 40px)/1 "DejaVu Sans",
+    "Segoe UI Symbol",
+    serif;
+}
+.ng-chess .ch-cell.dark {
+  background: #2d184b;
+}
+.ng-chess .ch-cell.ch-w {
+  color: #88fef2;
+  text-shadow: 0 2px #087c79;
+}
+.ng-chess .ch-cell.ch-b {
+  color: #ff8cbc;
+  text-shadow: 0 2px #bf2979;
+}
+.ng-chess .ch-cell.ch-last {
+  box-shadow: inset 0 0 0 2px #fcdd7c99;
+}
+.ng-chess .ch-cell.ch-check {
+  background: #c71256;
+}
+.ng-chess .ch-cell.ch-selected {
+  background: #138384;
+  box-shadow: inset 0 0 0 3px #84faed;
+}
+.ng-chess .ch-cell.ch-target::before {
+  content: "";
+  background: #ffdc48;
+  width: 31%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.ng-chess .ch-cell.ch-capture::before {
+  content: "";
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  border: 3px solid #ffdc48;
+}
+.ng-chess .ch-cell:focus-visible {
+  outline: 3px solid white;
+  outline-offset: -3px;
+  z-index: 1;
+}
+.ng-chess .ch-cell span {
+  position: absolute;
+  font:
+    700 clamp(8px, 2.4cqw, 12px)/1 "Outfit Variable",
+    sans-serif;
+  color: #e1cff8;
+  text-shadow: none;
+}
+.ng-chess .ch-file {
+  bottom: 1px;
+  right: 2px;
+}
+.ng-chess .ch-rank {
+  top: 1px;
+  left: 2px;
+}
+.ng-chess .ch-log {
+  margin: 13px 0 6px;
+  font-size: 14px;
+  color: #ecdbff;
+  word-spacing: 3px;
+}
+.ng-chess .ch-promote:not(:empty) {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.ng-chess .ch-help {
+  text-align: left;
+  font-size: 14px;
+}
+.ng-chess summary {
+  cursor: pointer;
+  color: #baa9ff;
+}
+@media (hover: hover) {
+  .ng-chess button:hover {
+    filter: brightness(1.25);
+  }
+}
