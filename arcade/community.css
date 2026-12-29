@@ -1,0 +1,543 @@
+/* Make room for the social row in the first desktop viewport. */
+.lobby nav .icon-friends {
+  color: #ff72b1;
+}
+.lobby nav .icon-creators {
+  color: #bd90ff;
+}
+.lobby nav .icon-forums {
+  color: #5cfcf6;
+}
+.lobby nav {
+  gap: clamp(17px, 2.4vw, 39px);
+}
+@media (min-width: 941px) {
+  .lobby-header {
+    height: 70px;
+  }
+  .coast .lobby-wrap {
+    height: clamp(353px, 30vw, 424px);
+  }
+  .poster h1 {
+    font-size: clamp(66px, 6.25vw, 86px);
+  }
+  .poster p {
+    font-size: clamp(18px, 1.48vw, 21px);
+  }
+  .lobby .mascot {
+    width: min(35%, 32vw);
+    right: 10%;
+    bottom: 50%;
+    translate: 0 51%;
+  }
+  .quip {
+    right: -20%;
+    font-size: clamp(18px, 1.82vw, 27px);
+  }
+  .lobby .cta-row button {
+    height: 50px;
+  }
+  .cta-row {
+    margin-top: 18px;
+  }
+  .ticker {
+    height: 42px;
+  }
+}
+@media (min-width: 771px) and (max-width: 1130px) {
+  .lobby nav button {
+    gap: 6px;
+    font-size: 15px;
+  }
+  .lobby .roll-game {
+    width: 48px;
+    padding: 0;
+  }
+  .lobby .roll-game span {
+    display: none;
+  }
+  .lobby-header .lobby-logo {
+    font-size: 35px;
+  }
+  .lobby nav {
+    gap: 1.9vw;
+  }
+}
+@media (max-width: 770px) {
+  .lobby nav {
+    gap: 2px;
+  }
+}
+@media (max-width: 475px) {
+  .lobby nav .link-creators {
+    display: none;
+  }
+  .lobby-header nav {
+    margin-right: 2.2vw;
+    gap: 0;
+  }
+  .lobby nav button {
+    width: min(11vw, 44px);
+  }
+  .lobby-header .lobby-logo {
+    font-size: 8vw;
+  }
+}
+.community {
+  display: grid;
+  grid-template-columns: 0.94fr 1.1fr 1fr;
+  gap: clamp(12px, 1.4vw, 20px);
+  margin-top: clamp(18px, 2vw, 28px);
+}
+.club {
+  --tone: #ff5da8;
+  min-width: 0;
+  padding: 17px 19px 16px;
+  border-radius: 17px;
+  background:
+    linear-gradient(175deg, #2b1d48, #1c1532 84%) padding-box,
+    linear-gradient(140deg, color-mix(in srgb, var(--tone) 60%, #362454), #49315e 47%, #392b56) border-box;
+  border: 2px solid transparent;
+  display: flex;
+  flex-direction: column;
+  scroll-margin-block: 16px;
+}
+.club:focus {
+  outline: none;
+}
+.club:focus-visible {
+  outline: 2px solid var(--tone);
+  outline-offset: 4px;
+}
+#creators {
+  --tone: var(--lemon);
+}
+#forums {
+  --tone: var(--pool);
+}
+.club-heading,
+.club-heading h2,
+.turn-page,
+.byline,
+.reply-count {
+  display: flex;
+  align-items: center;
+}
+.club-heading,
+.byline {
+  justify-content: space-between;
+}
+.club-heading {
+  min-height: 35px;
+  margin-bottom: 13px;
+}
+.club-heading h2 {
+  color: #fff;
+  gap: 10px;
+  font: 400 clamp(23px, 2.2vw, 32px)/1 Bangers;
+  letter-spacing: 0.035em;
+}
+.stamp {
+  width: 0.81em;
+  height: 0.81em;
+  flex: none;
+  color: var(--tone);
+  filter: drop-shadow(0px 3px #130926);
+}
+.lobby .club-action {
+  font-size: 14px;
+  gap: 5px;
+  color: var(--tone, var(--pool));
+  min-height: 33px;
+}
+.club-action:hover,
+.topic:hover strong,
+.artist-link:hover strong,
+.friend:hover {
+  color: var(--pool);
+}
+.friend-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  flex: 1;
+  align-items: center;
+  gap: 14px 7px;
+}
+.lobby .friend {
+  font-size: 14px;
+  gap: 7px;
+  line-height: 1.2;
+  flex-direction: column;
+  font-weight: 700;
+}
+.portrait-ring {
+  width: min(100%, 68px);
+  display: block;
+  position: relative;
+  border-radius: 50%;
+  background: #0b061d;
+}
+.portrait-ring img,
+.artist-link img,
+.topic img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.portrait-ring img {
+  border: 2px solid #eee2ff75;
+}
+.portrait-ring i {
+  display: block;
+  position: absolute;
+  right: 0;
+  bottom: 1%;
+  width: 25%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #52fb94;
+  border: 3px solid #201534;
+}
+.portrait-ring .asleep {
+  background: #9387aa;
+}
+.friend:hover img,
+.friend[data-selected="yes"] img {
+  outline: 3px solid var(--pool);
+}
+.swap-tip {
+  color: var(--pool);
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+.turn-page {
+  gap: 7px;
+}
+.turn-page button {
+  border: 1px solid #604b7b;
+  background: #3c2b59;
+  width: 30px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.turn-page button:hover {
+  background: #604b7b;
+}
+.featured-art {
+  overflow: hidden;
+  position: relative;
+  flex: 1;
+  min-height: 145px;
+  border-radius: 11px;
+  isolation: isolate;
+}
+.featured-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.25s;
+}
+.featured-art:hover img {
+  transform: scale(1.04);
+}
+.featured-art span {
+  position: absolute;
+  inset: auto 0 0;
+  text-align: left;
+  letter-spacing: 0.04em;
+  padding: 34px 13px 11px;
+  background: linear-gradient(transparent, #140928cf);
+  font: 400 23px/1 Bangers;
+  text-shadow: 2px 2px #1d0e32;
+}
+.byline {
+  padding-top: 14px;
+  gap: 6px;
+}
+.lobby .artist-link {
+  text-align: left;
+  gap: 11px;
+}
+.artist-link img {
+  width: 48px;
+  border: 2px solid #ff77ba;
+}
+.artist-link strong,
+.artist-link small,
+.topic small,
+.topic strong {
+  display: block;
+}
+.artist-link strong {
+  font-size: 19px;
+  line-height: 1.22;
+  font-weight: 850;
+}
+.community small {
+  font-size: 13px;
+  font-weight: 550;
+  color: #c5b7dd;
+}
+.lobby .follow {
+  font-weight: 850;
+  color: var(--ink);
+  background: var(--pool);
+  border-radius: 20px;
+  padding: 8px 17px;
+  font-size: 14px;
+}
+.follow:hover {
+  filter: brightness(1.09);
+}
+.lobby .follow[aria-pressed="true"] {
+  color: var(--pool);
+  background: #363059;
+}
+.topic-list {
+  display: grid;
+  flex: 1;
+  gap: 0;
+  margin: -6px 0 -8px;
+}
+.lobby .topic {
+  width: 100%;
+  padding: 8px 0;
+  justify-content: start;
+  text-align: left;
+  line-height: 1.27;
+  gap: 11px;
+}
+.topic + .topic {
+  border-top: 1px solid #ffffff19;
+}
+.topic img {
+  width: 36px;
+  flex: none;
+}
+.topic strong {
+  font-size: 15px;
+  font-weight: 750;
+}
+.topic small {
+  margin-top: 3px;
+}
+.reply-count {
+  gap: 5px;
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 650;
+  color: #cbb9e5;
+}
+.social-popup {
+  max-width: 96vw;
+}
+.social-popup .popup-title {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.social-popup .topic {
+  min-height: 64px;
+}
+.profile {
+  text-align: center;
+}
+.profile img {
+  border-radius: 50%;
+  margin: 4px auto 16px;
+  width: 110px;
+}
+.profile .art-preview {
+  border-radius: 12px;
+  width: 100%;
+}
+.profile h3,
+.thread h3 {
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 850;
+  margin: 8px 0;
+}
+.profile .follow {
+  margin: auto;
+}
+.thread strong {
+  color: var(--pool);
+}
+.thread p {
+  margin-top: 3px;
+  overflow-wrap: anywhere;
+}
+.thread form {
+  border-top: 1px solid #ffffff3b;
+  padding: 14px 0 5px;
+}
+.thread textarea {
+  display: block;
+  resize: vertical;
+  background: #140928;
+  width: 100%;
+  border-radius: 9px;
+  padding: 10px;
+  margin: 8px 0;
+}
+.thread small {
+  display: block;
+}
+.thread .follow:disabled {
+  opacity: 0.55;
+}
+@media (max-width: 1180px) {
+  .club {
+    padding: 13px;
+  }
+  .club-heading {
+    margin-bottom: 9px;
+  }
+  .club-heading h2 {
+    gap: 8px;
+  }
+  .lobby .friend {
+    font-size: 13px;
+  }
+  .topic strong {
+    font-size: 14px;
+  }
+  .lobby .topic {
+    gap: 7px;
+  }
+  .topic img {
+    width: 31px;
+  }
+  .artist-link img {
+    width: 40px;
+  }
+  .artist-link strong {
+    font-size: 17px;
+  }
+  .lobby .follow {
+    padding: 7px 12px;
+  }
+  .turn-page button {
+    width: 27px;
+  }
+}
+@media (min-width: 941px) and (max-width: 1040px) {
+  .lobby .club-action,
+  .reply-count {
+    font-size: 12px;
+    gap: 3px;
+  }
+  .club .topic img {
+    display: none;
+  }
+}
+@media (max-width: 940px) {
+  .community {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #forums {
+    grid-column: 1/-1;
+  }
+  #forums .topic-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 22px;
+  }
+  #forums .topic:nth-child(2) {
+    border-top: 0;
+  }
+  .club {
+    padding: 16px;
+  }
+  .club-heading {
+    margin-bottom: 15px;
+  }
+  .club-heading h2 {
+    font-size: 27px;
+  }
+  .portrait-ring {
+    max-width: 66px;
+  }
+  .friend-grid {
+    row-gap: 18px;
+  }
+}
+@media (max-width: 705px) {
+  .club-heading h2 {
+    font-size: 24px;
+  }
+}
+@media (max-width: 650px) {
+  .community {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  #forums .topic-list {
+    grid-template-columns: 1fr;
+  }
+  #forums .topic:nth-child(2) {
+    border-top: 1px solid #ffffff19;
+  }
+  .club-heading h2 {
+    font-size: clamp(23px, 7.4vw, 30px);
+  }
+  .featured-art {
+    min-height: 0;
+    aspect-ratio: 2.5;
+    flex: initial;
+  }
+  .portrait-ring {
+    max-width: 75px;
+  }
+  .lobby .friend {
+    font-size: 14px;
+  }
+  .topic img {
+    width: 36px;
+  }
+  .lobby .topic {
+    gap: 11px;
+    padding-block: 11px;
+  }
+  .coast .lobby-wrap {
+    padding-block: 20px 23px;
+  }
+  .lobby .mascot {
+    width: min(59vw, 284px);
+  }
+  .poster h1 {
+    font-size: min(13.8vw, 75px);
+  }
+}
+@media (max-width: 365px) {
+  .club {
+    padding: 13px;
+  }
+  .lobby .friend {
+    font-size: 12px;
+  }
+  .lobby .topic {
+    gap: 7px;
+  }
+  .topic strong {
+    font-size: 13px;
+  }
+  .topic img {
+    width: 31px;
+  }
+  .reply-count {
+    font-size: 12px;
+  }
+  .lobby .follow {
+    padding: 6px 10px;
+  }
+  .artist-link img {
+    width: 36px;
+  }
+  .lobby .artist-link {
+    gap: 7px;
+  }
+}

@@ -2,6 +2,7 @@ import { createSignal, For, onCleanup, Show } from "solid-js";
 import { MiniGame } from "./mini";
 import { MemeLab } from "./meme";
 import "./home.css";
+import { Community } from "./community";
 
 const games = [
   { id: "tic-tac-toe", title: "Tic-Tac-Toe", type: "Strategy", players: "1–2 players" },
@@ -22,6 +23,10 @@ const quotes = [
   ["You made", "my Top 8."]
 ];
 const icons = {
+  friends:
+    "M15 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M8.5 3a4 4 0 1 0 0 8 4 4 0 1 0 0-8Zm7.5.5a4 4 0 0 1 0 7.5m2 3a5 5 0 0 1 4 5v2",
+  creators: "m12 2 3 6.5 7 1-5 5 .9 7-5.9-3.3-6 3.3 1-7-5-5 7-1Z",
+  forums: "M3 5q0-2 2-2h14q2 0 2 2v10q0 2-2 2h-9l-6 5v-5q-1 0-1-2ZM8 8h8m-8 4h5",
   game: "M7 6h10c2 0 3 2 4 6l1 5c.4 3-2 4-4 2l-3-3H9l-3 3c-2 2-5 1-4-2l1-5c1-4 2-6 4-6ZM6 11h4m-2-2v4m7-1h.15m2.8-2h.15",
   meme: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M7 14q5 7 10 0M8 9v1m6-1 3 1",
   heart: "M12 21 3.6 12.4C-1.4 7 5 0 10.5 4.7L12 6l1.5-1.3C19 0 25.4 7 20.4 12.4Z",
@@ -221,10 +226,18 @@ export function Home() {
               <Icon name="meme" />
               <span>Meme Lab</span>
             </button>
-            <button onClick={() => browse("Favorites")} aria-label="Favorites">
-              <Icon name="heart" />
-              <span>Favorites</span>
-            </button>
+            <For each={["friends", "creators", "forums"] as const}>
+              {(id) => (
+                <button
+                  class={"link-" + id}
+                  onClick={() => document.getElementById(id)?.focus()}
+                  aria-label={id[0].toUpperCase() + id.slice(1)}
+                >
+                  <Icon name={id} />
+                  <span>{id[0].toUpperCase() + id.slice(1)}</span>
+                </button>
+              )}
+            </For>
           </nav>
           <button
             class="roll-game"
@@ -273,6 +286,7 @@ export function Home() {
             )}
           </For>
         </div>
+        <Community />
         <section class="shelf lobby-wrap" id="games" ref={library} tabindex="-1" aria-label="Browse games">
           <div class="shelf-head">
             <h2>
