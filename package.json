@@ -21,15 +21,18 @@
     "db:arcade": "wrangler d1 migrations apply DB --local",
     "dev:arcade:mail": "pnpm build:arcade && pnpm db:arcade && wrangler dev --local --ip 127.0.0.1 --port 8787 --inspector-port 0 --var LOCAL_MAIL:1",
     "dev:arcade": "pnpm build:arcade && pnpm db:arcade && wrangler dev --local --ip 127.0.0.1 --port 8787 --inspector-port 0",
-    "test:arcade": "pnpm build:arcade && node --experimental-strip-types --test test/*.test.ts",
-    "verify:arcade": "pnpm check:arcade && pnpm test:arcade && wrangler deploy --dry-run --outdir .build/worker"
+    "test:arcade": "pnpm build:arcade && node --experimental-strip-types --test --test-concurrency=2 test/*.test.ts",
+    "verify:arcade": "pnpm check:arcade && pnpm test:arcade && wrangler deploy --dry-run --outdir .build/worker",
+    "build:native": "node mobile/build.mjs",
+    "test:native": "pnpm build:native && node mobile/smoke.mjs"
   },
   "dependencies": {
     "@solidjs/router": "2.0.1",
     "@solidjs/web": "2.0.6",
     "@stylexjs/stylex": "0.19.0",
     "chess.js": "1.4.0",
-    "solid-js": "2.0.6"
+    "solid-js": "2.0.6",
+    "stripe": "23.4.0"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "5.20261223.1",

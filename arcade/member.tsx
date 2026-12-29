@@ -86,6 +86,12 @@ export function Member() {
                 <a class="sign-action" target="_self" href="/profile">
                   My profile
                 </a>
+                <a href="/social?tab=settings" target="_self">
+                  Public profile & privacy
+                </a>
+                <a href="/social?tab=alerts" target="_self">
+                  Notifications
+                </a>
                 <button
                   disabled={busy()}
                   onClick={() =>

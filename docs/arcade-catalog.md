@@ -2,7 +2,7 @@
 
 The arcade ships 37 playable titles. Choose **All games**, search by genre or name, or filter by **Bots**, **Solo**, **Saved** and the favorites heart. **Play now** starts Tic-Tac-Toe against Nova as a guest. Sign in to keep your guest's profile, Top 8, favorite games, room history and checkpoints on another device.
 
-[Foony's main game list](https://foony.com/games) and its [featured variants](https://foony.com/) informed the genre checklist on December 28, 2026. The games use NGG artwork and local rules. Many have compact boards, shorter rounds and simpler scoring. Multiplayer invites currently work in Tic-Tac-Toe. In other titles, the browser runs any bot and sends private progress to the Worker. These saves are unsuitable for ranked play or rewards.
+[Foony's main game list](https://foony.com/games) and its [featured variants](https://foony.com/) informed the genre checklist on December 28, 2026. The games use NGG artwork and local rules. Many have compact boards, shorter rounds and simpler scoring. All 37 titles have [two-player variants](play.md). Use **Online** or the link beneath each game to host or join. The table below describes the default launchers. Outside the original Tic-Tac-Toe room, local games run their bots in the browser and send private progress to the Worker. These saves are unsuitable for ranked play or rewards.
 
 | Reference category | NGG title | Play and save behavior |
 | --- | --- | --- |
@@ -48,7 +48,7 @@ The arcade ships 37 playable titles. Choose **All games**, search by genre or na
 
 ## NGG TV
 
-**Watch** opens a shelf of three silent, original animated shorts. Select a poster to play the short, use the browser player to pause or seek, and choose **Next short** or **Replay**. The credited character names are fictional. The starter catalog is curated and ships as static media. No user uploads, video monetization or public publishing are enabled here.
+**Watch** opens a shelf of three silent, original animated shorts. Select a poster to play the short, use the browser player to pause or seek, and choose **Next short** or **Replay**. The credited character names are fictional. The starter catalog is curated and ships as static media. For member submissions and published releases open [Studio](studio.md).
 
 The [renderer](../tools/shorts/README.md) reproduces the shorts. The artwork and media live in `arcade/public`. The word list and chess engine licenses ship at `/notices.txt`.
 

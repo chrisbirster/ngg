@@ -37,6 +37,10 @@
       {
         "name": "ROOMS",
         "class_name": "ArcadeRoom"
+      },
+      {
+        "name": "MATCHES",
+        "class_name": "MatchRoom"
       }
     ]
   },
@@ -45,6 +49,12 @@
       "tag": "v1",
       "new_sqlite_classes": [
         "ArcadeRoom"
+      ]
+    },
+    {
+      "tag": "v2",
+      "new_sqlite_classes": [
+        "MatchRoom"
       ]
     }
   ],

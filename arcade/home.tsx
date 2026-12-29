@@ -1,3 +1,4 @@
+import { onlineGame } from "../shared/play";
 import { createSignal, For, onCleanup, onSettled, Show } from "solid-js";
 import { Member } from "./member";
 import { checkpoint, record, readSetting, saveSetting, progress, flush, player } from "./account";
@@ -10,6 +11,7 @@ import { Community } from "./community";
 import { games, type GameID } from "./catalog";
 import { PlayerProfile } from "./profile";
 import "./library.css";
+import { Sections, Originals } from "./platform";
 type Panel = GameID | "meme";
 const tabs = ["Picks", "All games", "Bots", "Solo", "Saved", "Favorites"] as const;
 type Tab = (typeof tabs)[number];
@@ -181,6 +183,12 @@ export function Home(props: { profile?: boolean }) {
   let library!: HTMLElement;
   onSettled(() => {
     const target = location.hash.slice(1);
+    const requested = new URLSearchParams(location.search).get("game");
+    const selected = games.find((g) => g.id === requested);
+    if (!props.profile && selected && !popup.open) {
+      history.replaceState(null, "", location.pathname + location.hash);
+      launch(selected.id);
+    }
     if (!props.profile && ["games", "friends", "forums", "creators", "watch"].includes(target))
       document.getElementById(target)?.scrollIntoView();
   });
@@ -264,7 +272,7 @@ export function Home(props: { profile?: boolean }) {
               {(id) => (
                 <button
                   class={"link-" + id}
-                  onClick={() => jump(id)}
+                  onClick={() => location.assign(id === "creators" ? "/studio" : "/social?tab=" + id)}
                   aria-label={id[0].toUpperCase() + id.slice(1)}
                 >
                   <Icon name={id} />
@@ -286,6 +294,7 @@ export function Home(props: { profile?: boolean }) {
           </div>
         </div>
       </header>
+      <Sections />
       <Show when={!props.profile} fallback={<PlayerProfile launch={launch} />}>
         <main class="lobby-main">
           <section class="coast" aria-label="Welcome">
@@ -422,6 +431,11 @@ export function Home(props: { profile?: boolean }) {
                     >
                       <Icon name="heart" />
                     </button>
+                    <Show when={onlineGame(g.id)}>
+                      <a target="_self" class="ng-online" href={"/play?game=" + g.id}>
+                        Play online →
+                      </a>
+                    </Show>
                   </article>
                 )}
               </For>
@@ -432,6 +446,7 @@ export function Home(props: { profile?: boolean }) {
               </button>
             </Show>
           </section>
+          <Originals />
           <Cinema />
         </main>
       </Show>

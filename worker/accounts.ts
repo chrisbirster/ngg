@@ -8,6 +8,19 @@ export interface AccountEnv {
   AUTH_FROM?: string;
   AUTH_ORIGIN?: string;
   LOCAL_MAIL?: string;
+  GAME_ORIGIN?: string;
+  STREAM?: StreamBinding;
+  VIDEO_QUEUE?: Queue<{ work: string }>;
+  STREAM_CUSTOMER_CODE?: string;
+  MODERATOR_IDS?: string;
+  FINANCE_IDS?: string;
+  CAMPAIGN_BUDGET_CENTS?: string;
+  BUZZENGAN_SERVER_TOKEN?: string;
+  XNO_SERVER_TOKEN?: string;
+  STRIPE_SECRET?: string;
+  STRIPE_WEBHOOK_SECRET?: string;
+  STRIPE_CONNECT_DESTINATIONS?: string;
+  PAYMENTS_MODE?: string;
 }
 
 export type Session = { playerId: string; sessionHash: string; email: string | null };
@@ -314,6 +327,8 @@ export async function rememberRoom(
 export function cleanup(db: D1Database) {
   return db.batch([
     db.prepare("DELETE FROM sessions WHERE expires_at<=unixepoch()"),
+    db.prepare("DELETE FROM match_index WHERE expires<=?").bind(Date.now()),
+    db.prepare("DELETE FROM studio_tickets WHERE expires<=unixepoch()"),
     db.prepare("DELETE FROM login_links WHERE expires_at<=unixepoch()"),
     db.prepare("DELETE FROM request_limits WHERE expires_at<=unixepoch()"),
     db.prepare("DELETE FROM room_history WHERE updated_at<=?").bind(Date.now() - roomMs),

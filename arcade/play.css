@@ -1,0 +1,570 @@
+.duo {
+  --duo-pink: #ff7dbc;
+  --duo-aqua: #63ffef;
+  --duo-gold: #ffe052;
+  --duo-line: #735f9959;
+  --duo-card: linear-gradient(145deg, #281943, #1c1534 85%);
+  width: min(1120px, 100%);
+  margin-inline: auto;
+  color: #fcf7ff;
+  font:
+    500 16px/1.4 "Outfit Variable",
+    sans-serif;
+}
+.duo-lobby,
+.duo-match {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(286px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.duo-match {
+  margin-top: 14px;
+}
+.duo section {
+  min-width: 0;
+  background: var(--duo-card);
+  padding: 20px;
+  border-radius: 22px;
+  border: 1px solid var(--duo-line);
+  box-shadow: 0 7px 0 #100c20a6;
+}
+.duo .duo-rail {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.duo h2,
+.duo h3 {
+  margin: 0;
+  color: white;
+  text-align: left;
+  line-height: 1.1;
+}
+.duo h2 {
+  font:
+    400 clamp(28px, 4vw, 50px)/1 "Bangers",
+    Impact,
+    sans-serif;
+  letter-spacing: 1px;
+  text-shadow: 2px 3px 0 #8f337e;
+}
+.duo h3 {
+  font:
+    800 21px "Outfit Variable",
+    sans-serif;
+}
+.duo small {
+  font-size: 14px;
+  color: #ddd1f8;
+}
+.duo p {
+  margin: 10px 0;
+  color: #cbbee5;
+  font:
+    500 15px/1.45 "Outfit Variable",
+    sans-serif;
+  text-align: left;
+}
+.duo p[role="alert"] {
+  color: #ffb8d3;
+}
+.duo .duo-poster {
+  min-height: 150px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid #c990ff67;
+  border-radius: 16px;
+  background: #230f37;
+  display: flex;
+  align-items: end;
+  padding: 18px;
+}
+.duo-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  z-index: -2;
+  inset: 0;
+  position: absolute;
+}
+.duo-poster::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(70deg, #110921f5 3%, #160b268c 40%, #20062222);
+}
+.duo .duo-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--duo-aqua);
+  padding: 5px 9px;
+  background: #0a0a24df;
+  border: 1px solid #58ffeb54;
+  border-radius: 8px;
+}
+.duo .duo-poster h2 {
+  margin-top: 10px;
+}
+.duo .duo-tray,
+.duo .duo-head,
+.duo .duo-heading,
+.duo .duo-filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.duo .duo-head {
+  justify-content: space-between;
+}
+.duo .duo-tray,
+.duo .duo-filters {
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+.duo .duo-tray > *,
+.duo .duo-filters > * {
+  flex: 1 1 auto;
+}
+.duo button,
+.duo input,
+.duo .duo-list {
+  font:
+    750 15px/1.2 "Outfit Variable",
+    sans-serif;
+  min-width: 0;
+  border: 1px solid #8270a74d;
+  background: #453167;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  min-height: 44px;
+  padding: 10px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.duo button:not(:disabled):hover,
+.duo .duo-list:hover {
+  background: #623d90;
+  border-color: #d883ff;
+}
+.duo button.duo-chosen {
+  border-color: var(--duo-aqua);
+  background: #16475a;
+  box-shadow: inset 0 0 0 1px var(--duo-aqua);
+}
+.duo button.duo-hot {
+  background: var(--duo-gold);
+  color: #231037;
+  border-color: #fffa83;
+  box-shadow: 0 3px #d97134;
+}
+.duo button.duo-hot:not(:disabled):hover {
+  background: #fff592;
+  border-color: #fffa83;
+}
+.duo button:disabled:not(.duo-tile) {
+  opacity: 0.65;
+}
+.duo input {
+  background: #100f29;
+  font-weight: 500;
+  text-align: left;
+  flex-basis: 120px;
+}
+.duo .duo-text {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--duo-aqua);
+  padding: 7px 0;
+  min-height: 32px;
+  border: none;
+  background: none;
+  display: inline-block;
+  text-decoration: none;
+}
+.duo .duo-text:hover,
+.duo button.duo-text:not(:disabled):hover {
+  color: white;
+  text-decoration: underline;
+  background: none;
+}
+.duo .duo-games {
+  display: grid;
+  gap: 9px;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  margin-top: 18px;
+}
+.duo .duo-games button {
+  padding: 0;
+  overflow: hidden;
+  flex-direction: column;
+  justify-content: start;
+  background-color: #1c1435;
+}
+.duo-games img {
+  width: 100%;
+  aspect-ratio: 2/1;
+  object-fit: cover;
+}
+.duo-games span {
+  padding: 10px 2px;
+}
+.duo .duo-empty {
+  margin: 14px 0;
+  border-radius: 12px;
+  padding: 20px;
+  font-size: 16px;
+  color: #e6d2ff;
+  background: #140e29;
+  text-align: center;
+}
+.duo .duo-list {
+  margin: 12px 0;
+  gap: 10px;
+  text-align: left;
+  background: #100e22a6;
+}
+.duo .duo-list img,
+.duo .duo-heading img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 12px;
+  flex: none;
+}
+.duo .duo-list span {
+  flex: 1;
+}
+.duo .duo-list small {
+  display: block;
+  margin-top: 3px;
+  font-weight: 500;
+}
+.duo .duo-list b {
+  font-size: 14px;
+  color: var(--duo-gold);
+}
+.duo .duo-heading {
+  text-align: left;
+}
+.duo .duo-heading h2 {
+  font-size: clamp(24px, 4vw, 34px);
+}
+.duo .duo-table {
+  text-align: center;
+}
+.duo .duo-table h3 {
+  color: var(--duo-gold);
+  text-align: center;
+}
+.duo .duo-table > button {
+  margin: 12px auto;
+}
+.duo .duo-seats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 14px 0 8px;
+}
+.duo .duo-seats > div {
+  background: #130d28;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--duo-line);
+  gap: 6px;
+  font-weight: 800;
+}
+.duo .duo-seats strong {
+  font-size: 21px;
+  line-height: 1.1;
+}
+.duo .duo-seats span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.duo .duo-seats .duo-turn {
+  border-color: currentColor;
+}
+.duo .duo-section {
+  margin-top: 10px;
+}
+.duo .duo-prompt {
+  color: #e3dafb;
+  font:
+    600 15px/1.35 "Outfit Variable",
+    sans-serif;
+  margin-bottom: 6px;
+}
+.duo .duo-grid {
+  display: grid;
+  gap: 5px;
+  margin: auto;
+}
+.duo .duo-tile {
+  font-weight: 800;
+  font-size: 15px;
+  background: #40315e;
+  white-space: pre-line;
+  border-radius: 9px;
+  outline-offset: 1px;
+  position: relative;
+  padding: 5px;
+}
+.duo .duo-tile:disabled {
+  background: #1c1339;
+  border-color: #735f9936;
+  opacity: 1;
+}
+.duo .duo-squares,
+.duo .duo-track {
+  width: min(100%, 52svh, 480px);
+  background: #100c20;
+  border: 1px solid #58396e;
+  padding: 6px;
+  border-radius: 13px;
+  gap: 3px;
+}
+.duo .duo-tic-tac-toe .duo-squares {
+  max-width: 340px;
+}
+.duo .duo-blobs .duo-squares {
+  max-width: 280px;
+}
+.duo .duo-squares button,
+.duo .duo-track button {
+  min-height: 0;
+  aspect-ratio: 1/1;
+  padding: 0;
+  line-height: 1;
+  border: 0;
+  border-radius: 6px;
+  font-size: clamp(19px, 4.6svh, 34px);
+}
+.duo .duo-dice button {
+  font-size: 36px;
+}
+.duo .duo-letters button {
+  font-size: 20px;
+  line-height: 1.4;
+}
+.duo .duo-tap {
+  width: 100%;
+  min-height: 150px;
+  font-size: 24px;
+}
+.duo .duo-tap.duo-hot {
+  background: #9dff80;
+  border-color: #bdffa0;
+  box-shadow: 0 3px #6acd53;
+}
+.duo .duo-track button {
+  font-size: clamp(11px, 1.9svh, 18px);
+}
+.duo .duo-squares .duo-tile:not(:disabled),
+.duo .duo-dice .duo-tile:not(:disabled) {
+  cursor: pointer;
+}
+.duo .duo-squares .duo-tile:enabled:hover {
+  background: #634388;
+}
+.duo .duo-tic-tac-toe .duo-squares button {
+  font-size: clamp(30px, 8vw, 58px);
+}
+.duo :is(.duo-checkers, .duo-chess) .duo-squares {
+  gap: 0;
+}
+.duo :is(.duo-checkers, .duo-chess) .duo-squares button {
+  border-radius: 0;
+}
+.duo
+  :is(.duo-checkers, .duo-chess)
+  .duo-squares
+  button:is(
+    :nth-child(16n + 1),
+    :nth-child(16n + 3),
+    :nth-child(16n + 5),
+    :nth-child(16n + 7),
+    :nth-child(16n + 10),
+    :nth-child(16n + 12),
+    :nth-child(16n + 14),
+    :nth-child(16n + 16)
+  ) {
+  background: #524572;
+}
+.duo .duo-tint1 {
+  color: var(--duo-aqua);
+}
+.duo .duo-tint2 {
+  color: var(--duo-pink);
+}
+.duo .duo-tint3 {
+  color: var(--duo-gold);
+}
+.duo .duo-tile.duo-hot-cell {
+  box-shadow: inset 0 0 0 3px var(--duo-gold);
+  color: var(--duo-gold);
+}
+.duo .duo-tile.duo-target {
+  box-shadow: inset 0 0 0 2px var(--duo-aqua);
+}
+.duo .duo-phrases {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.duo .duo-phrases button {
+  font-size: 14px;
+  padding: 6px 9px;
+  min-height: 36px;
+}
+.duo .duo-log div {
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: left;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .duo-lobby,
+  .duo-match {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .duo section {
+    padding: 13px;
+  }
+  .duo .duo-poster {
+    min-height: 120px;
+    padding: 14px;
+  }
+  .duo .duo-games {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    max-height: 310px;
+    overflow: auto;
+    padding: 2px;
+  }
+  .duo .duo-games button {
+    font-size: 13px;
+  }
+  .duo .duo-tray,
+  .duo .duo-filters {
+    gap: 6px;
+  }
+  .duo .duo-tray button {
+    font-size: 14px;
+  }
+  .duo .duo-tray button.duo-hot:first-child {
+    flex-basis: 100%;
+  }
+  .duo .duo-dice button {
+    font-size: 27px;
+  }
+  .duo .duo-squares button {
+    font-size: clamp(17px, 5.8vw, 27px);
+  }
+  .duo .duo-grid {
+    gap: 3px;
+  }
+  .duo .duo-tiles button {
+    font-size: 13px;
+  }
+  .duo .duo-table p {
+    font-size: 14px;
+  }
+}
+.duo input[type="search"] {
+  width: 100%;
+  text-align: left;
+}
+.duo .duo-games {
+  max-height: 430px;
+  overflow: auto;
+}
+.duo .duo-word {
+  max-width: 300px;
+}
+.duo .duo-word button {
+  font-size: 20px;
+}
+.duo .duo-shooter .duo-squares {
+  max-width: 350px;
+}
+.duo .duo-shooter .duo-squares button {
+  font-size: clamp(13px, 2.7svh, 24px);
+}
+.duo .duo-blast .duo-squares button {
+  font-size: clamp(16px, 2.8svh, 22px);
+}
+.duo .duo-jigsaw .duo-squares button {
+  font-size: 14px;
+  color: #fff;
+  padding: 5px;
+  text-shadow: 1px 1px 3px black;
+  justify-content: start;
+  align-items: start;
+}
+.duo .duo-cue svg {
+  width: 100%;
+  border: 8px solid #ae6e46;
+  outline: 3px solid #64c499;
+  border-radius: 14px;
+  background: radial-gradient(#117d78, #07564d);
+  cursor: crosshair;
+  touch-action: none;
+  margin: 16px auto;
+}
+.duo .duo-cue label {
+  display: grid;
+  grid-template-columns: 4rem 1fr 4rem;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+.duo .duo-cue input {
+  accent-color: var(--duo-gold);
+  width: 100%;
+  padding: 0;
+  border: 0;
+}
+.duo .duo-cue button {
+  margin: auto;
+  width: 100%;
+}
+@media (max-width: 760px) {
+  .duo .duo-games {
+    max-height: 310px;
+  }
+}
+.duo :is(.duo-four, .duo-go) .duo-tile:is(.duo-tint1, .duo-tint2) {
+  font-size: clamp(24px, min(8vw, 7svh), 50px);
+}
+.duo .duo-four .duo-tile:is(.duo-tint1, .duo-tint2) {
+  font-size: 0;
+}
+.duo .duo-four .duo-tile:is(.duo-tint1, .duo-tint2)::after {
+  content: "";
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow:
+    inset 0 -3px 0 #23103752,
+    inset 0 2px 0 #ffffff85,
+    0 1px 8px #12092c6b;
+}
