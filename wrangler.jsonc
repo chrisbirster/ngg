@@ -18,6 +18,8 @@
       "migrations_dir": "migrations"
     }
   ],
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "ngg-private-media-local" }],
+  "send_email": [{ "name": "EMAIL" }],
   "durable_objects": {
     "bindings": [{ "name": "ROOMS", "class_name": "ArcadeRoom" }]
   },

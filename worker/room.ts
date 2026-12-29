@@ -47,13 +47,20 @@ export class ArcadeRoom extends DurableObject {
         }
       }
       const you = seat(room, user);
-      if (version !== room.match.version) {
-        const expires = Date.now() + lifetime;
+      const changed = version !== room.match.version;
+      const expires = changed ? Date.now() + lifetime : saved!.expires;
+      if (changed) {
         kv.put("room", { room, expires });
         if (!saved) await this.ctx.storage.setAlarm(expires);
         this.broadcast(room);
       }
-      return Response.json(view(room, you), { headers: { "Cache-Control": "no-store" } });
+      return Response.json(view(room, you), {
+        headers: {
+          "Cache-Control": "no-store",
+          "X-Room-Updated": String(expires - lifetime),
+          "X-Room-Mode": room.match.mode
+        }
+      });
     } catch (err) {
       if (err instanceof GameError) return error(err.status, err.message);
       throw err;

@@ -4,21 +4,27 @@ A creator-first browser game and video community inspired by the energy of class
 
 ## Try the Cloudflare arcade
 
-The first Cloudflare game is Tic-Tac-Toe. Use Node 24 and pnpm 11.8.0 from the repository root.
+The Cloudflare arcade includes 37 games, instant guest play, email sign-in, saved profiles and NGG TV. Use Node 24 and pnpm 11.8.0 from the repository root.
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm dev:arcade
+pnpm dev:arcade:mail
 ```
 
-Open [the local arcade](http://127.0.0.1:8787/arcade) and play the bot immediately.
+The [homepage](http://127.0.0.1:8787/) opens with Bongo, My Top 8, Featured Creators, Hot Forums and the game shelf. Use **Games** to search the [catalog](docs/arcade-catalog.md) or **Watch** for original shorts. The creator cards and forum threads are examples.
+
+Start as a guest. Use **Sign in** to claim progress and open [your profile](http://127.0.0.1:8787/profile). The local mail script displays a test link in the requesting browser. Use a made-up address on loopback only. It sends no real email. To run with email disabled, use `pnpm dev:arcade`. See [account setup](docs/accounts.md) for the production bindings and required sender verification.
+
+Customize your display name, wallpaper, profile song, accent, friends and favorite games. Guests keep selected media on their device. Signing up transfers those files to private R2 storage. The [PixelVixen design](http://127.0.0.1:8787/profile/pixelvixen) lets guests try the same editor. Personal settings and saves belong to the player. Use a fresh link from a second browser to restore a signed-in profile and open **Saved** or a recent room.
+
+Open [Tic-Tac-Toe](http://127.0.0.1:8787/arcade) to play the bot immediately.
 For a two-player match, choose **Play a friend**, copy the invite, and open it in
 a private window on the same machine. Select **Join game**. Play a few turns and
 reload either window to resume its seat. Both players choose **Rematch** to
 keep score and alternate who starts. The local server only listens on loopback.
 
 This preview uses a local D1 guest session and a Durable Object for each room.
-Guest access depends on the original browser cookie and room link. A guest
+Guest access depends on the original browser cookie. A guest
 session lasts 30 days, and rooms expire after seven days of inactivity.
 Restart the command after editing frontend assets. Run `pnpm verify:arcade`
 to typecheck, build, exercise the rules and test two clients against temporary

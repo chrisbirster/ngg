@@ -16,9 +16,10 @@
     "build:web": "vite build",
     "build:server": "CGO_ENABLED=0 go build -trimpath ./cmd/ngg",
     "verify": "pnpm typecheck && pnpm check:styles && pnpm build:web && pnpm test && pnpm build:server && pnpm verify:arcade",
-    "build:arcade": "vite build --config arcade/vite.config.ts",
+    "build:arcade": "node --experimental-strip-types scripts/arcade-words.mjs && vite build --config arcade/vite.config.ts",
     "check:arcade": "tsc -p arcade && tsc -p worker && tsc -p test",
     "db:arcade": "wrangler d1 migrations apply DB --local",
+    "dev:arcade:mail": "pnpm build:arcade && pnpm db:arcade && wrangler dev --local --ip 127.0.0.1 --port 8787 --inspector-port 0 --var LOCAL_MAIL:1",
     "dev:arcade": "pnpm build:arcade && pnpm db:arcade && wrangler dev --local --ip 127.0.0.1 --port 8787 --inspector-port 0",
     "test:arcade": "pnpm build:arcade && node --experimental-strip-types --test test/*.test.ts",
     "verify:arcade": "pnpm check:arcade && pnpm test:arcade && wrangler deploy --dry-run --outdir .build/worker"
@@ -27,12 +28,17 @@
     "@solidjs/router": "2.0.1",
     "@solidjs/web": "2.0.6",
     "@stylexjs/stylex": "0.19.0",
+    "chess.js": "1.4.0",
     "solid-js": "2.0.6"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "5.20261223.1",
     "@fontsource-variable/outfit": "6.0.0",
     "@fontsource-variable/space-grotesk": "6.0.1",
+    "@fontsource/anton": "6.0.1",
+    "@fontsource/bangers": "6.0.1",
+    "@fontsource/luckiest-guy": "6.0.0",
+    "@fontsource/press-start-2p": "6.0.0",
     "@solidjs/vite-plugin": "3.0.1",
     "@stylexjs/unplugin": "0.19.0",
     "@tailwindcss/vite": "4.3.5",
@@ -40,6 +46,7 @@
     "tailwindcss": "4.3.5",
     "typescript": "5.9.3",
     "vite": "8.2.2",
+    "word-list": "4.1.0",
     "wrangler": "4.177.0"
   }
 }
