@@ -5,6 +5,7 @@ import type { Mark } from "../shared/arcade";
 import { createSession } from "./session";
 import { Galaxy, Pilot } from "./characters";
 import "./styles.css";
+import { Home } from "./home";
 
 function Glyph(props: { path: string }) {
   return (
@@ -25,6 +26,7 @@ function Glyph(props: { path: string }) {
 }
 
 function Game() {
+  document.title = "Tic-Tac-Toe · NGG Arcade";
   const game = createSession();
   const { room, error, busy, invitation, reconnecting } = game;
   const [copied, setCopied] = createSignal("");
@@ -88,9 +90,9 @@ function Game() {
       <Galaxy />
       <header class="relative flex items-center justify-between">
         <div class="flex items-center gap-4">
-          <div class="logo">
+          <a class="logo" href="/" aria-label="Back to NGG home">
             NGG<span>.GG</span>
-          </div>
+          </a>
           <span class="arcade-label">Arcade</span>
         </div>
         <div class="flex items-center gap-5">
@@ -243,7 +245,7 @@ function Game() {
 
 const Router = createRouter({
   routes: [
-    { path: "/", component: Game },
+    { path: "/", component: Home },
     { path: "/arcade", component: Game }
   ]
 });

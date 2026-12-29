@@ -1,0 +1,92 @@
+.meme-lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding-bottom: 4px;
+  color: #fff9e8;
+  font:
+    700 15px/1.25 "Outfit Variable",
+    sans-serif;
+}
+
+.meme-lab canvas {
+  justify-self: center;
+  width: min(100%, max(200px, 100svh - 350px));
+  aspect-ratio: 1;
+  border: 3px solid #110b1e;
+  box-shadow: 4px 4px #110b1e;
+  background: #ff5988;
+}
+
+.meme-lab label {
+  display: grid;
+  grid-template-columns: 5.6em minmax(0, 1fr);
+  align-items: center;
+}
+
+.meme-lab input {
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  padding: 8px 10px;
+  color: #130d21;
+  background: #fff9e8;
+  border: 2px solid #100a1d;
+  border-radius: 6px;
+  font:
+    600 16px/1.5 "Outfit Variable",
+    sans-serif;
+  text-align: left;
+}
+
+.meme-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 10px;
+}
+
+.meme-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 46px;
+  color: #130d21;
+  background: #55ebff;
+  border: 3px solid #110b1e;
+  border-radius: 7px;
+  box-shadow: 3px 3px #110b1e;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.meme-actions button:last-child {
+  background: #ffed30;
+}
+
+.meme-actions svg {
+  width: 19px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.meme-actions button:enabled:hover {
+  filter: brightness(1.1);
+}
+
+.meme-actions button:enabled:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+.meme-actions button:disabled {
+  opacity: 0.6;
+}
+
+.meme-lab :focus-visible {
+  outline: 3px solid #ff6bc5;
+  outline-offset: 2px;
+}

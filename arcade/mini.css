@@ -1,0 +1,92 @@
+.ngg-mini {
+  display: grid;
+  justify-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 0 0 5px;
+  text-align: center;
+  font:
+    600 16px/1.24 "Outfit Variable",
+    sans-serif;
+  color: #fff9e8;
+}
+.ngg-mini-meter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  color: #58ecff;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
+.ngg-mini-meter strong {
+  color: #fff000;
+}
+.ngg-mini canvas {
+  width: min(100%, max(214px, 53svh));
+  /* Keep intrinsic pixel size from overflowing a narrow grid track. */
+  min-width: 0;
+  aspect-ratio: 9 / 7;
+  touch-action: none;
+  user-select: none;
+  border-radius: 9px;
+  outline: 3px solid #100823;
+  box-shadow: 0 0 0 5px #b997ff;
+  margin-block: 5px;
+}
+.ngg-mini-hint {
+  font-size: 15px;
+}
+.ngg-mini-pad {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+.ngg-mini button {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  border: 3px solid #100823;
+  border-radius: 9px;
+  box-shadow: 0 3px #100823;
+  background: #5ce8ff;
+  font-weight: 900;
+  font-size: 18px;
+  color: #180e2c;
+  user-select: none;
+  touch-action: none;
+}
+.ngg-mini button:disabled {
+  background: #aca1cd;
+}
+.ngg-mini button:enabled:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px #100823;
+}
+.ngg-mini button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 1px;
+}
+.ngg-mini-pad button {
+  width: clamp(44px, 15vw, 68px);
+}
+.ngg-mini-pad svg {
+  width: 25px;
+}
+.ngg-mini button.ngg-mini-action {
+  background: #fff000;
+  width: min(100%, 290px);
+  text-transform: uppercase;
+}
+@media (max-height: 650px) {
+  .ngg-mini {
+    gap: 6px;
+  }
+  .ngg-mini canvas {
+    width: min(100%, max(200px, calc(125svh - 395px)));
+  }
+  .ngg-mini-hint {
+    font-size: 13px;
+  }
+}
