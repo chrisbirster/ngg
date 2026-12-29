@@ -2,7 +2,7 @@ import { createSignal, For, Show } from "solid-js";
 import "./community.css";
 
 // Fictional profiles and conversations for the homepage preview.
-const friends = [
+export const friends = [
   ["Glitch", "Online", "I still have the cheat codes on a sticky note."],
   ["Zorbit", "Playing Brick Blitz", "Came for the Wi-Fi. Stayed for the snacks."],
   ["Foxy", "Away", "I’ll trade you two stickers for a rematch."],
@@ -10,7 +10,9 @@ const friends = [
   ["Skully", "Offline", "High scores are temporary. The group chat is forever."],
   ["Peachy", "In Meme Lab", "I put glitter on everything, even the cursor."],
   ["Ribbit", "Playing Snack Attack", "Unbeaten at the local laundromat arcade."],
-  ["BitBot", "Offline", "Powered by AA batteries and compliments."]
+  ["BitBot", "Offline", "Powered by AA batteries and compliments."],
+  ["JumpKid", "Online", "One more jump."],
+  ["MeowMix", "Online", "The cat is on the mixing desk."]
 ];
 const creators = [
   {
@@ -87,7 +89,7 @@ const glyphs = {
   star: "M6 0h1v2h1v2h1v1h4v1h-1v1h-1v1h-1v2h1v3H9v-1H8v-1H5v1H4v1H2v-3h1V8H2V7H1V6H0V5h4V4h1V2h1Z",
   chat: "M1 1h11v1h1v8h-1v1H6v1H5v1H3v-2H1v-1H0V2h1Zm1 4v2h2V5zm4 0v2h1V5zm3 0v2h2V5z"
 };
-function Stamp(props: { kind: keyof typeof glyphs }) {
+export function Stamp(props: { kind: keyof typeof glyphs }) {
   return (
     <svg class="stamp" aria-hidden="true" viewBox="0 0 13 13" shape-rendering="crispEdges">
       <path fill="currentColor" fill-rule="evenodd" d={glyphs[props.kind]} />
@@ -111,7 +113,7 @@ function Arrow(props: { back?: boolean }) {
     </svg>
   );
 }
-function face(index: number) {
+export function face(index: number) {
   return "/face-" + index + ".webp";
 }
 function work(index: number) {
@@ -140,12 +142,23 @@ function restore(key: string, options: number[], fallback: number[]) {
   }
   return fallback;
 }
-const eight = friends.map((_, i) => i);
+const eight = friends.slice(0, 8).map((_, i) => i);
+export function friendFace(id: number) {
+  return face(id < 8 ? id : id + 1);
+}
+export function topEight() {
+  const ids = restore(
+    "ngg.top8",
+    friends.map((_, i) => i),
+    eight
+  );
+  return ids.length === 8 ? ids : eight;
+}
 const featured = creators.map((_, i) => i);
 type Panel = "member" | "art" | "list" | "thread";
 
 export function Community() {
-  const [order, setOrder] = createSignal(restore("ngg.top8", eight, eight));
+  const [order, setOrder] = createSignal(topEight());
   const [edit, setEdit] = createSignal(false);
   const [first, setFirst] = createSignal<number | null>(null);
   const [following, setFollowing] = createSignal(restore("ngg.follows", featured, []));
@@ -272,7 +285,7 @@ export function Community() {
                 onClick={() => selectFriend(id)}
               >
                 <span class="portrait-ring">
-                  <img alt="" src={face(id)} />
+                  <img alt="" src={friendFace(id)} />
                   <i
                     class={["Offline", "Away"].includes(friends[id][1]) ? "asleep" : ""}
                     aria-label={friends[id][1]}
@@ -307,7 +320,10 @@ export function Community() {
           <span>{artist().title}</span>
         </button>
         <div class="byline">
-          <button class="artist-link" onClick={() => show("art")}>
+          <button
+            class="artist-link"
+            onClick={() => (spot() === 0 ? location.assign("/profile/pixelvixen") : show("art"))}
+          >
             <img src={face(spot() + 8)} alt="" />
             <span aria-live="polite">
               <strong>{artist().name}</strong>
@@ -349,7 +365,7 @@ export function Community() {
         <div class="popup-body">
           <Show when={panel() === "member"}>
             <div class="profile">
-              <img src={face(member())} alt="" />
+              <img src={friendFace(member())} alt="" />
               <h3>{friends[member()][0]}</h3>
               <small>
                 #{order().indexOf(member()) + 1} in your Top 8 · {friends[member()][1]}
@@ -379,7 +395,7 @@ export function Community() {
               <h3>{thread().topic}</h3>
               <strong>{friends[thread().by][0]}</strong>
               <p>{thread().text}</p>
-              <strong>{friends[(thread().by + 2) % 8][0]}</strong>
+              <strong>{friends[(thread().by + 2) % friends.length][0]}</strong>
               <p>{thread().reply}</p>
               <For each={replies()[topic()] || []}>
                 {(text) => (

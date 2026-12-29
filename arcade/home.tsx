@@ -1,16 +1,11 @@
-import { createSignal, For, onCleanup, Show } from "solid-js";
+import { createSignal, For, onCleanup, onSettled, Show } from "solid-js";
 import { MiniGame } from "./mini";
 import { MemeLab } from "./meme";
 import "./home.css";
 import { Community } from "./community";
 
-const games = [
-  { id: "tic-tac-toe", title: "Tic-Tac-Toe", type: "Strategy", players: "1–2 players" },
-  { id: "snake", title: "Snack Attack", type: "Arcade", players: "1 player" },
-  { id: "breaker", title: "Brick Blitz", type: "Arcade", players: "1 player" },
-  { id: "turbo", title: "Turbo Tap", type: "Reaction", players: "1 player" }
-] as const;
-type GameID = (typeof games)[number]["id"];
+import { games, type GameID } from "./catalog";
+import { PlayerProfile } from "./profile";
 type Panel = GameID | "meme";
 const tabs = ["All games", "Solo", "2 players", "Favorites"] as const;
 type Tab = (typeof tabs)[number];
@@ -171,7 +166,7 @@ function savedGames(): GameID[] {
   return [];
 }
 
-export function Home() {
+export function Home(props: { profile?: boolean }) {
   document.title = "NGG.GG · Next Generation Gaming";
   const [favorites, setFavorites] = createSignal<GameID[]>(savedGames());
   const [temporary, setTemporary] = createSignal(false);
@@ -179,6 +174,11 @@ export function Home() {
   const [panel, setPanel] = createSignal<Panel | null>(null);
   let popup!: HTMLDialogElement;
   let library!: HTMLElement;
+  onSettled(() => {
+    const target = location.hash.slice(1);
+    if (!props.profile && ["games", "friends", "forums", "creators"].includes(target))
+      document.getElementById(target)?.scrollIntoView();
+  });
   function like(id: GameID) {
     const before = favorites();
     const next = before.includes(id) ? before.filter((x) => x !== id) : [...before, id];
@@ -189,7 +189,18 @@ export function Home() {
       setTemporary(true);
     }
   }
+  function jump(id: string) {
+    if (props.profile) {
+      location.assign("/#" + id);
+      return;
+    }
+    document.getElementById(id)?.focus();
+  }
   function browse(filter: Tab) {
+    if (props.profile) {
+      jump("games");
+      return;
+    }
     setTab(filter);
     library.scrollIntoView({ block: "start" });
     library.focus({ preventScroll: true });
@@ -230,7 +241,7 @@ export function Home() {
               {(id) => (
                 <button
                   class={"link-" + id}
-                  onClick={() => document.getElementById(id)?.focus()}
+                  onClick={() => jump(id)}
                   aria-label={id[0].toUpperCase() + id.slice(1)}
                 >
                   <Icon name={id} />
@@ -249,110 +260,112 @@ export function Home() {
           </button>
         </div>
       </header>
-      <main class="lobby-main">
-        <section class="coast" aria-label="Welcome">
-          <div class="lobby-wrap">
-            <div class="poster">
-              <div class="tag">
-                <i aria-hidden="true" />
-                Next Generation Gaming
-              </div>
-              <h1>
-                <span>The Internet</span> <span class="sunrise">is fun again!</span>
-              </h1>
-              <p>Free games. Fresh memes. Zero adulting.</p>
-              <div class="cta-row">
-                <button class="play-now" onClick={() => launch("tic-tac-toe")}>
-                  <Icon name="play" />
-                  Play now
-                </button>
-                <button class="make-meme" onClick={() => launch("meme")}>
-                  <Icon name="meme" />
-                  Make a meme
-                </button>
-              </div>
-            </div>
-            <Mascot />
-          </div>
-        </section>
-        <div class="ticker" aria-hidden="true">
-          <For each={[0, 1, 2]}>
-            {() => (
-              <div>
-                <Pixel name="heart" /> Free to play <Pixel name="star" /> No downloads <Pixel name="alien" />{" "}
-                Bongo approved
-                <Pixel name="bolt" /> Powered by catnip
-              </div>
-            )}
-          </For>
-        </div>
-        <Community />
-        <section class="shelf lobby-wrap" id="games" ref={library} tabindex="-1" aria-label="Browse games">
-          <div class="shelf-head">
-            <h2>
-              <Pixel name={tab() === "Favorites" ? "heart" : "bolt"} />
-              {tab() === "Favorites" ? "Favorites" : "Bongo’s Picks"}
-            </h2>
-            <div class="categories" aria-label="Game filters" role="group">
-              <For each={tabs}>
-                {(filter) => (
-                  <button
-                    aria-pressed={tab() === filter ? "true" : "false"}
-                    onClick={() => setTab(filter)}
-                    aria-label={filter}
-                  >
-                    {filter === "Favorites" ? <Icon name="heart" /> : filter}
-                  </button>
-                )}
-              </For>
-            </div>
-          </div>
-          <Show when={temporary()}>
-            <p role="status">Storage is off. Favorites will last until you leave the page.</p>
-          </Show>
-          <div class="shelf-grid">
-            <For
-              each={matches()}
-              fallback={
-                <div class="empty-shelf">
-                  <Pixel name="heart" />
-                  <p>Tap the heart on a game to save it here.</p>
-                  <button onClick={() => setTab("All games")}>Browse games</button>
+      <Show when={!props.profile} fallback={<PlayerProfile launch={launch} />}>
+        <main class="lobby-main">
+          <section class="coast" aria-label="Welcome">
+            <div class="lobby-wrap">
+              <div class="poster">
+                <div class="tag">
+                  <i aria-hidden="true" />
+                  Next Generation Gaming
                 </div>
-              }
-            >
-              {(g) => (
-                <article class={"game-box box-" + g.id}>
-                  <button class="game-link" onClick={() => launch(g.id)} aria-label={"Play " + g.title}>
-                    <div class="cover">
-                      <img src={"/" + g.id + ".webp"} width="622" height="466" alt="" />
-                    </div>
-                    <div class="card-copy">
-                      <div>
-                        <h3>{g.title}</h3>
-                        <p>
-                          {g.type} <span>·</span> {g.players}
-                        </p>
-                      </div>
-                      <div class="go">
-                        <Icon name="play" />
-                      </div>
-                    </div>
+                <h1>
+                  <span>The Internet</span> <span class="sunrise">is fun again!</span>
+                </h1>
+                <p>Free games. Fresh memes. Zero adulting.</p>
+                <div class="cta-row">
+                  <button class="play-now" onClick={() => launch("tic-tac-toe")}>
+                    <Icon name="play" />
+                    Play now
                   </button>
-                  <button
-                    class="save-game"
-                    aria-label={"Favorite " + g.title}
-                    aria-pressed={favorites().includes(g.id) ? "true" : "false"}
-                    onClick={() => like(g.id)}
-                  >
-                    <Icon name="heart" />
+                  <button class="make-meme" onClick={() => launch("meme")}>
+                    <Icon name="meme" />
+                    Make a meme
                   </button>
-                </article>
+                </div>
+              </div>
+              <Mascot />
+            </div>
+          </section>
+          <div class="ticker" aria-hidden="true">
+            <For each={[0, 1, 2]}>
+              {() => (
+                <div>
+                  <Pixel name="heart" /> Free to play <Pixel name="star" /> No downloads{" "}
+                  <Pixel name="alien" /> Bongo approved
+                  <Pixel name="bolt" /> Powered by catnip
+                </div>
               )}
             </For>
           </div>
-        </section>
-      </main>
+          <Community />
+          <section class="shelf lobby-wrap" id="games" ref={library} tabindex="-1" aria-label="Browse games">
+            <div class="shelf-head">
+              <h2>
+                <Pixel name={tab() === "Favorites" ? "heart" : "bolt"} />
+                {tab() === "Favorites" ? "Favorites" : "Bongo’s Picks"}
+              </h2>
+              <div class="categories" aria-label="Game filters" role="group">
+                <For each={tabs}>
+                  {(filter) => (
+                    <button
+                      aria-pressed={tab() === filter ? "true" : "false"}
+                      onClick={() => setTab(filter)}
+                      aria-label={filter}
+                    >
+                      {filter === "Favorites" ? <Icon name="heart" /> : filter}
+                    </button>
+                  )}
+                </For>
+              </div>
+            </div>
+            <Show when={temporary()}>
+              <p role="status">Storage is off. Favorites will last until you leave the page.</p>
+            </Show>
+            <div class="shelf-grid">
+              <For
+                each={matches()}
+                fallback={
+                  <div class="empty-shelf">
+                    <Pixel name="heart" />
+                    <p>Tap the heart on a game to save it here.</p>
+                    <button onClick={() => setTab("All games")}>Browse games</button>
+                  </div>
+                }
+              >
+                {(g) => (
+                  <article class={"game-box box-" + g.id}>
+                    <button class="game-link" onClick={() => launch(g.id)} aria-label={"Play " + g.title}>
+                      <div class="cover">
+                        <img src={"/" + g.id + ".webp"} width="622" height="466" alt="" />
+                      </div>
+                      <div class="card-copy">
+                        <div>
+                          <h3>{g.title}</h3>
+                          <p>
+                            {g.type} <span>·</span> {g.players}
+                          </p>
+                        </div>
+                        <div class="go">
+                          <Icon name="play" />
+                        </div>
+                      </div>
+                    </button>
+                    <button
+                      class="save-game"
+                      aria-label={"Favorite " + g.title}
+                      aria-pressed={favorites().includes(g.id) ? "true" : "false"}
+                      onClick={() => like(g.id)}
+                    >
+                      <Icon name="heart" />
+                    </button>
+                  </article>
+                )}
+              </For>
+            </div>
+          </section>
+        </main>
+      </Show>
       <footer class="lobby-wrap">
         <Brand />
         <span>Be kind. Rewind. GG.</span>

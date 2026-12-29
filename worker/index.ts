@@ -112,7 +112,7 @@ export default {
         return error("The arcade is temporarily unavailable. Try again.", 503);
       }
     }
-    if (url.pathname === "/arcade" || url.pathname === "/arcade/") {
+    if (/^\/(?:arcade|profile\/pixelvixen)\/?$/.test(url.pathname)) {
       return env.ASSETS.fetch(new Request(new URL("/", url), request));
     }
     return env.ASSETS.fetch(request);

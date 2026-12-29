@@ -11,7 +11,14 @@ pnpm install --frozen-lockfile
 pnpm dev:arcade
 ```
 
-Open [the local arcade](http://127.0.0.1:8787/arcade) and play the bot immediately.
+The [NGG homepage](http://127.0.0.1:8787/) opens at `/` with Bongo, My Top 8,
+Featured Creators, Hot Forums and the games shelf. Select PixelVixen's name
+under Featured Creators to open [the sample profile](http://127.0.0.1:8787/profile/pixelvixen).
+Use **Customize** to change the wallpaper, music, friends and games. The
+sample profile stores settings in this browser and media in IndexedDB.
+The profile song plays on request. The sample community is local to the preview.
+
+Open [Tic-Tac-Toe](http://127.0.0.1:8787/arcade) to play the bot immediately.
 For a two-player match, choose **Play a friend**, copy the invite, and open it in
 a private window on the same machine. Select **Join game**. Play a few turns and
 reload either window to resume its seat. Both players choose **Rematch** to

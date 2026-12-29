@@ -245,7 +245,8 @@ function Game() {
 
 const Router = createRouter({
   routes: [
-    { path: "/", component: Home },
+    { path: "/", component: () => <Home /> },
+    { path: "/profile/pixelvixen", component: () => <Home profile /> },
     { path: "/arcade", component: Game }
   ]
 });
