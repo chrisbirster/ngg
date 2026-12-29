@@ -57,3 +57,17 @@ Both guest and verify responses include `playerId`, `name`, optional `email`, `p
 Upload a file with a known byte length. The optional `X-File-Name` header contains a URI-encoded name and is returned on download. Image uploads accept JPEG, PNG and WebP up to 8 MiB. Audio accepts MP3, WAV, OGG, M4A and AAC up to 20 MiB. The server checks file signatures and derives the response content type. Browser playback depends on codec support. Media cannot be published through these endpoints.
 
 Email requests are capped at three per recipient and fifteen per IP in fifteen minutes. Verification attempts, guest creation, profile and save updates, uploads and room creation or joining also have rate limits. Limiter storage uses digests in place of raw IP addresses.
+
+## NGG production release
+
+The root `wrangler.jsonc` stays local. Use `wrangler.production.jsonc` for the `ngg-arcade` Worker, its D1 database and private `ngg-private-media` bucket. The Cloudflare project owns the custom domain mapping. The Workers subdomain provides a health check during DNS setup. A session on that hostname is separate from the one on ngg.gg. Only https://ngg.gg can request a sign-in message, and the email binding is limited to `login@mail.ngg.gg`.
+
+Build with `pnpm build:arcade`. Use a D1 administrator session to apply migrations before a release requiring database changes. The release deployment itself needs no schema-edit privileges.
+
+```sh
+pnpm exec wrangler d1 migrations list DB --remote --config wrangler.production.jsonc
+pnpm exec wrangler d1 migrations apply DB --remote --config wrangler.production.jsonc
+pnpm exec wrangler deploy --config wrangler.production.jsonc
+```
+
+Verify `/api/health`, guest room play and private profile saves after publishing. Confirm the registration delegates to Cloudflare and the email sending subdomain is verified before testing actual sign-in. Never enable `LOCAL_MAIL` in Workers Builds or in a hosted runtime.
