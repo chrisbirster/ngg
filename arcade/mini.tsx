@@ -182,6 +182,7 @@ function brickBlitz(addPoint: () => void, loseLife: () => void) {
   return { step, paint, steer };
 }
 
+import { checkpoint, record } from "./account";
 export function MiniGame(props: { kind: "snake" | "breaker" }) {
   const snake = props.kind === "snake";
   const arrows = snake ? directions : (["Left", "Right"] as const);
@@ -196,7 +197,11 @@ export function MiniGame(props: { kind: "snake" | "breaker" }) {
     won: "Play again"
   };
   const messages = { ready: "Ready?", running: "", paused: "Paused", lost: "Game over", won: "You win!" };
-  const addPoint = () => setScore((n) => n + 10);
+  const addPoint = () => {
+    const next = score() + 10;
+    setScore(next);
+    if (next > record(props.kind)) checkpoint(props.kind, next);
+  };
   const newGame = () => (snake ? snackAttack(addPoint) : brickBlitz(addPoint, () => setLives((n) => n - 1)));
   let game = newGame();
   let canvas!: HTMLCanvasElement;
@@ -295,7 +300,9 @@ export function MiniGame(props: { kind: "snake" | "breaker" }) {
   return (
     <div class="ngg-mini">
       <div class="ngg-mini-meter">
-        <span>Score {score()}</span>
+        <span>
+          Score {score()} · Best {record(props.kind)}
+        </span>
         <strong role="status">{messages[phase()]}</strong>
         {!snake && <span>Lives {lives()}</span>}
       </div>

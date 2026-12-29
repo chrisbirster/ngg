@@ -1,3 +1,4 @@
+import { identityHeaders, player } from "./account";
 export type MediaSlot = "wallpaper" | "song";
 
 // Keep binary files out of localStorage. IndexedDB clones File, including its name and MIME type.
@@ -17,9 +18,10 @@ async function mediaRequest(slot: MediaSlot, update?: File | null): Promise<File
       return await new Promise<File | null>((resolve, reject) => {
         const tx = db.transaction("media", update === undefined ? "readonly" : "readwrite");
         const files = tx.objectStore("media");
-        const read = update === undefined ? files.get(slot) : undefined;
-        if (update === null) files.delete(slot);
-        else if (update !== undefined) files.put(update, slot);
+        const key = (player?.playerId || "offline") + ":" + slot;
+        const read = update === undefined ? files.get(key) : undefined;
+        if (update === null) files.delete(key);
+        else if (update !== undefined) files.put(update, key);
         // A successful put may still be rolled back by a quota failure.
         tx.oncomplete = () => resolve(read?.result ?? null);
         tx.onabort = () => reject(tx.error);
@@ -36,12 +38,39 @@ async function mediaRequest(slot: MediaSlot, update?: File | null): Promise<File
 }
 
 export async function loadMedia(slot: MediaSlot): Promise<File | null> {
-  return mediaRequest(slot);
+  if (!player?.email) return mediaRequest(slot);
+  if (!(slot === "song" ? player.hasSong : player.hasWallpaper)) return null;
+  const res = await fetch("/api/arcade/media/" + slot, { cache: "no-store", headers: identityHeaders() });
+  if (!res.ok) throw new Error("Unable to load saved media.");
+  const data = await res.blob();
+  return new File([data], decodeURIComponent(res.headers.get("X-File-Name") || slot), { type: data.type });
 }
 
 /** Commit a validated selection, or remove the file when reverting to a preset. */
 export async function saveMedia(slot: MediaSlot, file: File | null): Promise<void> {
-  await mediaRequest(slot, file);
+  if (player?.email) {
+    await upload(slot, file);
+    if (slot === "song") player.hasSong = !!file;
+    else player.hasWallpaper = !!file;
+  } else await mediaRequest(slot, file);
+}
+
+async function upload(slot: MediaSlot, file: File | null) {
+  const res = await fetch("/api/arcade/media/" + slot, {
+    method: file ? "PUT" : "DELETE",
+    body: file,
+    headers: { "X-File-Name": encodeURIComponent(file?.name || ""), ...identityHeaders() }
+  });
+  if (!res.ok) throw new Error("Couldn’t save this file. Try again.");
+}
+export async function claimFiles() {
+  for (const slot of ["song", "wallpaper"] as const) {
+    const file = await mediaRequest(slot);
+    if (file) {
+      await upload(slot, file);
+      await mediaRequest(slot, null);
+    }
+  }
 }
 
 export async function validateMedia(slot: MediaSlot, file: File): Promise<void> {

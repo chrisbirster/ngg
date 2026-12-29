@@ -5,5 +5,6 @@ import tailwind from "@tailwindcss/vite";
 export default defineConfig({
   root: "arcade",
   plugins: [solid(), tailwind()],
-  build: { outDir: "../.build/arcade", emptyOutDir: true, target: "es2022" }
+  // Keep styles for all three lazy game bundles in the initial stylesheet.
+  build: { cssCodeSplit: false, outDir: "../.build/arcade", emptyOutDir: true, target: "es2022" }
 });

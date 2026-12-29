@@ -1,3 +1,5 @@
+import { bootstrap } from "./account";
+import { Member } from "./member";
 import { createSignal, For, Show } from "solid-js";
 import { render } from "@solidjs/web";
 import { createRouter } from "@solidjs/router";
@@ -104,17 +106,7 @@ function Game() {
             <Glyph path="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3q-1 .4-1 1.5M12 17h.01" />
             <span>How to play</span>
           </button>
-          <div class="identity flex items-center gap-2">
-            <svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true">
-              <circle cx="15" cy="15" r="15" fill="#5347a9" />
-              <path
-                fill="#dfd6ff"
-                d="M9 4h2v4h8V4h2v5h3v3h2v9h-3v-4h-2v4h-3v-2h-6v2H9v-4H7v4H4v-9h2V9h3zM8 22h4v2H8zm10 0h4v2h-4z"
-              />
-              <path fill="#251850" d="M9 12h3v3H9zm9 0h3v3h-3z" />
-            </svg>
-            {game.name()}
-          </div>
+          <Member />
         </div>
       </header>
       <main class="relative flex flex-col items-center justify-center">
@@ -246,8 +238,10 @@ function Game() {
 const Router = createRouter({
   routes: [
     { path: "/", component: () => <Home /> },
+    { path: "/profile", component: () => <Home profile /> },
     { path: "/profile/pixelvixen", component: () => <Home profile /> },
     { path: "/arcade", component: Game }
   ]
 });
+await bootstrap();
 render(() => <Router>{(route) => <>{route.children}</>}</Router>, document.getElementById("app")!);

@@ -42,7 +42,13 @@ A disconnected client must recover the move on reconnect. Both players must
 agree to a rematch, and the score must carry over. The test also checks access
 controls and solo play. Production and native device checks are separate.
 
-## Next acceptance checks
+## M2 · Accounts and progress
+
+The [account Worker](accounts.md) supports guest adoption, browser-bound email links, session rotation, private profile files and game checkpoints. A returning player can request a fresh link in a second browser and reopen a saved room. Run `pnpm dev:arcade:mail` locally. Hosted email and production storage require setup and a separate delivery test.
+
+The [game catalog](arcade-catalog.md) documents the additional bot and solo games and the NGG TV starter library. Private profile customization and curated videos are available. Public publishing, native apps, shared invites beyond Tic-Tac-Toe and moderation remain separate milestones.
+
+## Milestone acceptance checks
 
 The new milestones track the move to Cloudflare independently of the original
 [Go portal milestones](roadmap.md).

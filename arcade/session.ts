@@ -1,4 +1,5 @@
 import { createSignal, onCleanup, onSettled } from "solid-js";
+import { player, identityHeaders } from "./account";
 import { arcadeClient } from "../shared/client";
 import type { Mode, RoomView } from "../shared/arcade";
 
@@ -14,7 +15,7 @@ const api = arcadeClient({
   async request<T>(path: string, payload?: object) {
     const response = await fetch(path, {
       method: payload ? "POST" : "GET",
-      headers: payload ? { "Content-Type": "application/json" } : {},
+      headers: payload ? { "Content-Type": "application/json", ...identityHeaders() } : identityHeaders(),
       body: JSON.stringify(payload),
       cache: "no-store",
       signal: AbortSignal.timeout(12000)
@@ -124,7 +125,7 @@ export function createSession() {
 
   onSettled(() => {
     void run(async () => {
-      setName((await api.guest()).name);
+      setName((player ?? (await api.guest())).name);
       const id = location.hash.slice(1);
       if (!id) return enter(await api.create("solo"));
       if (!/^[0-9a-f]{32}$/.test(id)) throw new ServerError(400, "This invitation is invalid.");

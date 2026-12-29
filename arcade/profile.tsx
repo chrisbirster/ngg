@@ -2,6 +2,7 @@ import { createSignal, For, onCleanup, onSettled, Show } from "solid-js";
 import { games, type GameID } from "./catalog";
 import { face, friendFace, friends, Stamp, topEight } from "./community";
 import { loadMedia, saveMedia, validateMedia, type MediaSlot } from "./profileMedia";
+import { readSetting, saveSetting, player, displayName, syncStatus, flush } from "./account";
 import "./profile.css";
 
 const backgrounds = [
@@ -51,7 +52,7 @@ function Glyph(p: { icon: keyof typeof paths }) {
 }
 function load<T>(key: string, fallback: T, valid: (value: T) => boolean) {
   try {
-    const value = JSON.parse(localStorage.getItem(key) || "null");
+    const value = JSON.parse(readSetting(key) || "null");
     if (valid(value)) return value as T;
   } catch {
     /* Local previews can also run with storage disabled. */
@@ -158,19 +159,25 @@ function workArt() {
 }
 
 export function PlayerProfile(p: { launch: (game: GameID) => void }) {
-  document.title = "PixelVixen · NGG.GG";
+  const sample = location.pathname.includes("pixelvixen") && !player?.email;
+  const nickname = () => (sample && !player?.profile?.name ? "PixelVixen" : displayName());
+  document.title = nickname() + " · NGG.GG";
   const [theme, setTheme] = createSignal(
     load("ngg.theme", 0, (n) => Number.isInteger(n) && !!backgrounds[n])
   );
   const [accent, setAccent] = createSignal(load("ngg.accent", colors[0], (c) => colors.includes(c)));
   const [bio, setBio] = createSignal(
-    load<string>("ngg.bio", about, (b) => typeof b === "string" && b.length <= 85)
+    load<string>(
+      "ngg.bio",
+      sample ? about : "Ready for one more round.",
+      (b) => typeof b === "string" && b.length <= 85
+    )
   );
   const [order, setOrder] = createSignal(topEight());
   const [favorites, setFavorites] = createSignal(
     load(
       "ngg.favorites",
-      sampleFavorites,
+      sample ? sampleFavorites : [],
       (list) =>
         Array.isArray(list) &&
         list.length === new Set(list).size &&
@@ -198,7 +205,7 @@ export function PlayerProfile(p: { launch: (game: GameID) => void }) {
   let disposed = false;
   function persist(key: string, value: unknown) {
     try {
-      localStorage.setItem("ngg." + key, JSON.stringify(value));
+      saveSetting("ngg." + key, value);
     } catch {
       setError("Storage unavailable. Changes only last until you leave.");
     }
@@ -219,7 +226,7 @@ export function PlayerProfile(p: { launch: (game: GameID) => void }) {
         .then((file) => {
           if (file && !disposed) replace(slot, file);
         })
-        .catch(() => {});
+        .catch(() => setError("Couldn’t load saved media."));
     }
   });
   onCleanup(() => {
@@ -294,9 +301,18 @@ export function PlayerProfile(p: { launch: (game: GameID) => void }) {
         <img src={wall() || backgrounds[theme()].url} alt="" />
       </div>
       <div class="pv-inner">
+        {(() => {
+          try {
+            const msg = sessionStorage.getItem("ngg.mediaError");
+            sessionStorage.removeItem("ngg.mediaError");
+            return msg ? <p role="alert">{msg}</p> : null;
+          } catch {
+            return null;
+          }
+        })()}
         <section class="pv-identity">
           <div class="pv-avatar">
-            <img src={face(8)} alt="PixelVixen with pink hair and headphones" />
+            <img src={face(8)} alt="Avatar with pink hair and headphones" />
             <i aria-label="Online" />
           </div>
           <div class="pv-bio">
@@ -305,11 +321,12 @@ export function PlayerProfile(p: { launch: (game: GameID) => void }) {
               Online now
             </div>
             <h1>
-              PixelVixen
+              {nickname()}
               <Stamp kind="star" />
             </h1>
             <div class="pv-handle">
-              @pixelvixen <b>•</b> Pixel artist
+              {sample ? "@pixelvixen" : player?.email ? "NGG member" : "Guest profile"} <b>•</b>{" "}
+              {sample ? "Pixel artist" : "Arcade regular"}
             </div>
             <p>{bio()}</p>
           </div>
@@ -475,6 +492,18 @@ export function PlayerProfile(p: { launch: (game: GameID) => void }) {
             </For>
           </div>
           <Show when={tab() === "Style"}>
+            <label class="pv-field">
+              Display name
+              <input
+                maxlength={30}
+                value={nickname()}
+                onChange={(e) => {
+                  const name = e.currentTarget.value.trim();
+                  if (name) persist("name", name);
+                  else e.currentTarget.value = nickname();
+                }}
+              />
+            </label>
             <h3>Background</h3>
             <div class="pv-presets">
               <For each={backgrounds}>
@@ -611,8 +640,14 @@ export function PlayerProfile(p: { launch: (game: GameID) => void }) {
             <p role="alert">{error()}</p>
           </Show>
           <div class="pv-finish">
-            <small>{busy() ? "Checking file…" : "Changes save in this browser."}</small>
-            <button disabled={busy()} onClick={() => editor.close()}>
+            <small>{busy() ? "Checking file…" : syncStatus()}</small>
+            <button
+              disabled={busy()}
+              onClick={() => {
+                void flush();
+                editor.close();
+              }}
+            >
               Done
             </button>
           </div>

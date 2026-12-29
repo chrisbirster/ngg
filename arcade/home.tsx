@@ -1,4 +1,7 @@
 import { createSignal, For, onCleanup, onSettled, Show } from "solid-js";
+import { Member } from "./member";
+import { checkpoint, record, readSetting, saveSetting, progress, flush, player } from "./account";
+import { Cinema, LibraryGame } from "./library";
 import { MiniGame } from "./mini";
 import { MemeLab } from "./meme";
 import "./home.css";
@@ -6,8 +9,9 @@ import { Community } from "./community";
 
 import { games, type GameID } from "./catalog";
 import { PlayerProfile } from "./profile";
+import "./library.css";
 type Panel = GameID | "meme";
-const tabs = ["All games", "Solo", "2 players", "Favorites"] as const;
+const tabs = ["Picks", "All games", "Bots", "Solo", "Saved", "Favorites"] as const;
 type Tab = (typeof tabs)[number];
 const quotes = [
   ["Get in, loser.", "We’re gaming."],
@@ -106,7 +110,7 @@ function Mascot() {
 function TurboTap() {
   const [phase, setPhase] = createSignal<"ready" | "wait" | "go" | "early" | "done">("ready");
   const [result, setResult] = createSignal(0);
-  const [best, setBest] = createSignal(0);
+  const best = () => record("turbo");
   let timer: number | undefined;
   let start = 0;
   onCleanup(() => window.clearTimeout(timer));
@@ -114,7 +118,7 @@ function TurboTap() {
     if (phase() === "go") {
       const ms = Math.max(1, Math.round(performance.now() - start));
       setResult(ms);
-      if (!best() || best() > ms) setBest(ms);
+      if (!best() || best() > ms) checkpoint("turbo", ms);
       setPhase("done");
     } else if (phase() === "wait") {
       window.clearTimeout(timer);
@@ -151,14 +155,14 @@ function TurboTap() {
           <small>Tap to try again</small>
         </Show>
       </button>
-      <p>Best this session · {best() ? best() + " ms" : "—"}</p>
+      <p>Best time · {best() ? best() + " ms" : "—"}</p>
     </div>
   );
 }
 
 function savedGames(): GameID[] {
   try {
-    const existing: unknown = JSON.parse(localStorage.getItem("ngg.favorites") || "[]");
+    const existing: unknown = JSON.parse(readSetting("ngg.favorites") || "[]");
     if (Array.isArray(existing)) return games.map((g) => g.id).filter((id) => existing.includes(id));
   } catch {
     /* Storage can be disabled in private browsing. */
@@ -170,13 +174,14 @@ export function Home(props: { profile?: boolean }) {
   document.title = "NGG.GG · Next Generation Gaming";
   const [favorites, setFavorites] = createSignal<GameID[]>(savedGames());
   const [temporary, setTemporary] = createSignal(false);
-  const [tab, setTab] = createSignal<Tab>("All games");
+  const [tab, setTab] = createSignal<Tab>(location.hash === "#games" ? "All games" : "Picks");
+  const [query, setQuery] = createSignal("");
   const [panel, setPanel] = createSignal<Panel | null>(null);
   let popup!: HTMLDialogElement;
   let library!: HTMLElement;
   onSettled(() => {
     const target = location.hash.slice(1);
-    if (!props.profile && ["games", "friends", "forums", "creators"].includes(target))
+    if (!props.profile && ["games", "friends", "forums", "creators", "watch"].includes(target))
       document.getElementById(target)?.scrollIntoView();
   });
   function like(id: GameID) {
@@ -184,7 +189,7 @@ export function Home(props: { profile?: boolean }) {
     const next = before.includes(id) ? before.filter((x) => x !== id) : [...before, id];
     setFavorites(next);
     try {
-      localStorage.setItem("ngg.favorites", JSON.stringify(next));
+      saveSetting("ngg.favorites", next);
     } catch {
       setTemporary(true);
     }
@@ -201,6 +206,7 @@ export function Home(props: { profile?: boolean }) {
       jump("games");
       return;
     }
+    setQuery("");
     setTab(filter);
     library.scrollIntoView({ block: "start" });
     library.focus({ preventScroll: true });
@@ -216,9 +222,22 @@ export function Home(props: { profile?: boolean }) {
   }
   const matches = () =>
     games.filter((g) => {
+      if (
+        query().trim() &&
+        ![g.title, g.type, g.id, "keywords" in g ? g.keywords : ""]
+          .join(" ")
+          .toLowerCase()
+          .replace(/[ -]/g, "")
+          .includes(query().trim().toLowerCase().replace(/[ -]/g, ""))
+      )
+        return false;
+      if (tab() === "Saved")
+        return progress(g.id) != null || (g.id === "tic-tac-toe" && !!player?.rooms.length);
       if (tab() === "Favorites") return favorites().includes(g.id);
-      if (tab() === "2 players") return g.id === "tic-tac-toe";
-      if (tab() === "Solo") return g.players === "1 player";
+      if (tab() === "Picks") return g.engine === "mini" || g.engine === "room";
+      if (tab() === "Bots") return g.players.toLowerCase().includes("bot");
+
+      if (tab() === "Solo") return g.players === "Solo";
       return true;
     });
   return (
@@ -237,6 +256,10 @@ export function Home(props: { profile?: boolean }) {
               <Icon name="meme" />
               <span>Meme Lab</span>
             </button>
+            <button aria-label="Watch" onClick={() => jump("watch")}>
+              <Icon name="play" />
+              <span>Watch</span>
+            </button>
             <For each={["friends", "creators", "forums"] as const}>
               {(id) => (
                 <button
@@ -250,14 +273,17 @@ export function Home(props: { profile?: boolean }) {
               )}
             </For>
           </nav>
-          <button
-            class="roll-game"
-            aria-label="Random game"
-            onClick={() => launch(games[Math.floor(Math.random() * games.length)].id)}
-          >
-            <Icon name="dice" />
-            <span>Random Game</span>
-          </button>
+          <div class="lobby-tools">
+            <button
+              class="roll-game"
+              aria-label="Random game"
+              onClick={() => launch(games[Math.floor(Math.random() * games.length)].id)}
+            >
+              <Icon name="dice" />
+              <span>Random Game</span>
+            </button>
+            <Member />
+          </div>
         </div>
       </header>
       <Show when={!props.profile} fallback={<PlayerProfile launch={launch} />}>
@@ -303,14 +329,25 @@ export function Home(props: { profile?: boolean }) {
             <div class="shelf-head">
               <h2>
                 <Pixel name={tab() === "Favorites" ? "heart" : "bolt"} />
-                {tab() === "Favorites" ? "Favorites" : "Bongo’s Picks"}
+                {tab() === "Picks"
+                  ? "Bongo’s Picks"
+                  : tab() === "All games"
+                    ? "All " + games.length + " games"
+                    : tab() === "Saved"
+                      ? "Your saves"
+                      : tab() === "Bots"
+                        ? "Play a bot"
+                        : tab()}
               </h2>
               <div class="categories" aria-label="Game filters" role="group">
                 <For each={tabs}>
                   {(filter) => (
                     <button
                       aria-pressed={tab() === filter ? "true" : "false"}
-                      onClick={() => setTab(filter)}
+                      onClick={() => {
+                        setQuery("");
+                        setTab(filter);
+                      }}
                       aria-label={filter}
                     >
                       {filter === "Favorites" ? <Icon name="heart" /> : filter}
@@ -319,6 +356,18 @@ export function Home(props: { profile?: boolean }) {
                 </For>
               </div>
             </div>
+            <Show when={tab() !== "Picks"}>
+              <div class="finder">
+                <input
+                  aria-label="Find a game"
+                  type="search"
+                  placeholder="Find a game or genre…"
+                  value={query()}
+                  onInput={(e) => setQuery(e.currentTarget.value)}
+                />
+                <span>{matches().length} games</span>
+              </div>
+            </Show>
             <Show when={temporary()}>
               <p role="status">Storage is off. Favorites will last until you leave the page.</p>
             </Show>
@@ -328,16 +377,30 @@ export function Home(props: { profile?: boolean }) {
                 fallback={
                   <div class="empty-shelf">
                     <Pixel name="heart" />
-                    <p>Tap the heart on a game to save it here.</p>
-                    <button onClick={() => setTab("All games")}>Browse games</button>
+                    <p>
+                      {query()
+                        ? "No matches yet. Try another name."
+                        : tab() === "Favorites"
+                          ? "Tap a heart to save a game here."
+                          : "Play a round to start saving progress."}
+                    </p>
+                    <button onClick={() => browse("All games")}>Browse games</button>
                   </div>
                 }
               >
                 {(g) => (
                   <article class={"game-box box-" + g.id}>
-                    <button class="game-link" onClick={() => launch(g.id)} aria-label={"Play " + g.title}>
+                    <button
+                      class="game-link"
+                      onClick={() =>
+                        tab() === "Saved" && g.id === "tic-tac-toe" && player?.rooms.length
+                          ? location.assign("/arcade#" + player.rooms[0].id)
+                          : launch(g.id)
+                      }
+                      aria-label={"Play " + g.title}
+                    >
                       <div class="cover">
-                        <img src={"/" + g.id + ".webp"} width="622" height="466" alt="" />
+                        <img loading="lazy" src={"/" + g.id + ".webp"} width="622" height="466" alt="" />
                       </div>
                       <div class="card-copy">
                         <div>
@@ -363,7 +426,13 @@ export function Home(props: { profile?: boolean }) {
                 )}
               </For>
             </div>
+            <Show when={tab() === "Picks"}>
+              <button class="see-all" onClick={() => browse("All games")}>
+                Explore all {games.length} games →
+              </button>
+            </Show>
           </section>
+          <Cinema />
         </main>
       </Show>
       <footer class="lobby-wrap">
@@ -373,7 +442,15 @@ export function Home(props: { profile?: boolean }) {
           Back to top <Icon name="up" />
         </button>
       </footer>
-      <dialog class="game-popup" ref={popup} aria-labelledby="popup-title" onClose={() => setPanel(null)}>
+      <dialog
+        class={"game-popup" + (games.slice(4).some((g) => g.id === panel()) ? " expanded" : "")}
+        ref={popup}
+        aria-labelledby="popup-title"
+        onClose={() => {
+          setPanel(null);
+          void flush();
+        }}
+      >
         <div class="popup-title">
           <h2 id="popup-title">
             {panel() === "meme" ? "Meme Lab" : games.find((g) => g.id === panel())?.title}
@@ -383,6 +460,9 @@ export function Home(props: { profile?: boolean }) {
           </button>
         </div>
         <div class="popup-body">
+          <Show when={games.slice(4).some((g) => g.id === panel())}>
+            <LibraryGame id={panel() as GameID} />
+          </Show>
           <Show when={panel() === "meme"}>
             <MemeLab />
           </Show>

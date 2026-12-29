@@ -1,0 +1,300 @@
+.ng-puzzle {
+  max-width: 550px;
+  margin: auto;
+  text-align: center;
+  --tile: #4c397b;
+}
+.ng-puzzle [hidden] {
+  display: none !important;
+}
+.ng-puzzle p {
+  margin: 10px auto;
+  color: #d6d0f9;
+  font-size: 15px;
+  line-height: 1.34;
+  max-width: 490px;
+}
+.ng-puzzle button {
+  background: var(--tile);
+  border: 1px solid #967ad5;
+  padding: 8px 14px;
+  min-height: 40px;
+  border-radius: 9px;
+  transition: none;
+}
+.ng-puzzle button:hover:enabled {
+  border-color: #fff;
+  filter: brightness(1.2);
+}
+.ng-puzzle button:disabled {
+  opacity: 0.5;
+}
+.ng-puzzle button.selected {
+  background: #ffe065;
+  color: #210e39;
+}
+.ng-puzzle .q-new {
+  background: #251648;
+  color: #ffe36d;
+  flex: none;
+}
+.q-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.ng-puzzle > .q-row {
+  justify-content: space-between;
+}
+.q-row strong {
+  font-size: 18px;
+  color: #ffdd39;
+}
+.q-body {
+  display: grid;
+  justify-items: center;
+  gap: 13px;
+}
+.q-body form {
+  width: min(390px, 100%);
+  flex-wrap: nowrap;
+}
+.q-body input {
+  margin: 0;
+  min-width: 0;
+  text-transform: uppercase;
+  color: #fff;
+}
+.q-body form button {
+  background: #6bf6f2;
+  color: #1f1034;
+}
+.q-sudoku,
+.q-jigsaw,
+.q-pad,
+.q-keys,
+.q-word,
+.q-bubbles {
+  display: grid;
+  width: 100%;
+  gap: 4px;
+}
+.q-pad,
+.q-sudoku {
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  max-width: min(450px, 54svh);
+}
+.q-sudoku {
+  gap: 1px;
+  background: #8270a1;
+  border: 2px solid #c1aaff;
+}
+.q-sudoku button,
+.q-pad button,
+.q-jigsaw button,
+.q-bubbles button {
+  padding: 0;
+  min-height: 0;
+  aspect-ratio: 1;
+  font-size: clamp(17px, 4.5vw, 24px);
+  font-weight: 750;
+}
+.q-sudoku button {
+  border: 0;
+  color: #65fff8;
+  background: #211440;
+  border-radius: 0;
+}
+.q-sudoku .fixed {
+  color: white;
+  background: #453174;
+}
+.q-sudoku .same {
+  background: #725390;
+}
+.q-sudoku button:nth-child(9n + 3),
+.q-sudoku button:nth-child(9n + 6) {
+  border-right: 2px solid #c1aaff;
+}
+.q-sudoku button:nth-child(n + 19):nth-child(-n + 27),
+.q-sudoku button:nth-child(n + 46):nth-child(-n + 54) {
+  border-bottom: 2px solid #c1aaff;
+}
+.q-sudoku .wrong,
+.q-copy .wrong {
+  color: #fff;
+  background: #be2a57;
+}
+.q-jigsaw,
+.q-body > img {
+  aspect-ratio: 4/3;
+  gap: 2px;
+  max-width: 490px;
+  width: 100%;
+  object-fit: fill;
+}
+.q-jigsaw button {
+  border: none;
+  aspect-ratio: 4/3;
+  border-radius: 4px;
+}
+.q-jigsaw button.selected {
+  outline: 4px solid #fff188;
+  z-index: 1;
+  scale: 0.93;
+}
+.q-jigsaw.complete {
+  gap: 0;
+}
+.q-jigsaw.complete button {
+  border-radius: 0;
+}
+.q-tiles {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.2;
+}
+.q-tiles button {
+  position: absolute;
+  width: 12%;
+  height: 15%;
+  min-height: 0;
+  padding: 0;
+  font-size: clamp(18px, 6vw, 37px);
+  background: linear-gradient(#fffce3, #ffe5b2);
+  border: 1px solid #5f380c;
+  border-radius: 12%;
+  box-shadow: 0 4px #a26636;
+}
+.q-tiles button.upper {
+  box-shadow:
+    0 7px #a56d36,
+    0 10px 9px #291d3c99;
+}
+.q-tiles button:disabled {
+  filter: brightness(0.58);
+  opacity: 1;
+}
+.q-tiles button.selected {
+  background: #64fff7;
+  box-shadow: inset 0 0 0 3px #04bbaa;
+}
+.q-word {
+  max-width: min(270px, 39svh);
+  grid-template-columns: repeat(5, 1fr);
+}
+.q-word span,
+.q-keys span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: #34275a;
+  border: 1px solid #967ad5;
+  border-radius: 8px;
+  font-weight: 850;
+  font-size: clamp(17px, 3.2svh, 26px);
+}
+.q-keys {
+  max-width: 390px;
+  grid-template-columns: repeat(13, 1fr);
+}
+.q-keys span {
+  border-radius: 4px;
+  font-size: 13px;
+}
+.ng-puzzle .miss {
+  background: #17112a;
+  color: #b8b1d4;
+  border-color: #33255d;
+}
+.ng-puzzle .hit {
+  background: #5bf1cd;
+  color: #0c2034;
+}
+.ng-puzzle .near {
+  background: #ffc836;
+  color: #0c2034;
+}
+.q-bubbles {
+  grid-template-columns: repeat(7, 1fr);
+  margin: 18px 0;
+}
+.q-bubbles button {
+  border-radius: 50%;
+  background: radial-gradient(circle at 28% 16%, #fff, #ac6aff 25%, #6118c6 75%);
+  border: 2px solid #c8aeff;
+  text-shadow: 0 2px 1px #40088f;
+}
+.q-bubbles button:nth-child(odd) {
+  filter: hue-rotate(-58deg);
+  translate: 0 -10%;
+}
+.q-answers {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.q-answers span {
+  border: 1px solid #74eee8;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-weight: bold;
+}
+.q-copy,
+.ng-puzzle textarea {
+  white-space: pre-wrap;
+  font: 600 clamp(16px, 4vw, 21px)/1.4 monospace;
+  text-align: left;
+}
+.q-copy .typed {
+  color: #85fe9e;
+}
+.q-copy mark {
+  background: #ffdc42;
+}
+.ng-puzzle textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 100px;
+  padding: 12px;
+  background: #181033;
+  border: 1px solid #a981ff;
+  border-radius: 12px;
+}
+.q-track {
+  height: 42px;
+  margin: 0 24px;
+  border-bottom: 3px dashed #8263cd;
+  width: calc(100% - 50px);
+}
+.q-track > div {
+  position: relative;
+  translate: -50% 0;
+  width: 38px;
+  font-size: 27px;
+  transform: scaleX(-1);
+}
+@media (max-width: 470px) {
+  .q-row {
+    gap: 5px;
+  }
+  .q-row button {
+    padding: 7px 9px;
+    font-size: 14px;
+  }
+  .q-row strong {
+    font-size: 15px;
+  }
+  .q-sudoku,
+  .q-pad {
+    gap: 1px;
+  }
+  .q-new {
+    font-size: 13px;
+  }
+  .q-body {
+    gap: 10px;
+  }
+}

@@ -1,0 +1,362 @@
+.ng-table {
+  container-type: inline-size;
+  font:
+    600 15px/1.25 "Outfit Variable",
+    sans-serif;
+  color: #fff9fa;
+  text-align: center;
+  --a: #62f7ee;
+  --p: #ff70bc;
+  --g: #ffe14a;
+  --i: #1c1030;
+  --s: #3e3064;
+}
+.ng-table .tb-top,
+.ng-table .tb-score {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+.ng-table .tb-top {
+  font-size: 14px;
+  color: #d0bff3;
+}
+.ng-table .tb-reset,
+.ng-table .tb-item {
+  padding: 7px 5px;
+  color: var(--i);
+  background: var(--a);
+  font-size: 15px;
+  font-weight: 800;
+  border-radius: 9px;
+  line-height: 1.13;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  min-height: 41px;
+  white-space: pre-line;
+  font-variant-numeric: tabular-nums;
+}
+.ng-table .tb-reset {
+  padding: 8px 16px;
+  min-height: 35px;
+}
+.ng-table button.tb-item,
+.ng-table .tb-reset {
+  box-shadow: 0 3px #100824;
+}
+.ng-table button:active {
+  transform: translateY(2px);
+}
+@media (hover: hover) {
+  .ng-table button:hover {
+    outline: 2px solid white;
+    filter: brightness(1.09);
+  }
+}
+.ng-table details {
+  margin: 7px 0 9px;
+  text-align: left;
+}
+.ng-table summary {
+  cursor: pointer;
+  color: #baacff;
+  font-size: 14px;
+}
+.ng-table .tb-rules {
+  margin-top: 7px;
+  font-size: 14px;
+  color: #f1e3ff;
+}
+.ng-table .tb-panel {
+  padding: 12px;
+  background: radial-gradient(ellipse at top, #322765, #130e28);
+  border: 1px solid #58467a;
+  border-radius: 15px;
+  box-shadow: 0 3px #120922;
+}
+.ng-table .tb-score {
+  color: #dfd2fb;
+  font-size: 14px;
+  justify-content: space-around;
+  flex-wrap: wrap;
+}
+.ng-table .tb-score span:first-child {
+  color: var(--a);
+}
+.ng-table .tb-turn {
+  margin: 10px auto 5px;
+  font: 400 clamp(22px, 6.2cqw, 31px)/1.06 Bangers;
+  letter-spacing: 0.045em;
+  color: var(--g);
+}
+.ng-table .tb-note {
+  font-size: 14px;
+  color: #f0dbff;
+}
+.ng-table .tb-row {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0 5px;
+}
+.ng-table .tb-row.wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.ng-table .tb-label {
+  margin-top: 12px;
+  text-align: left;
+  color: #c7bee8;
+  font-size: 14px;
+}
+.ng-table .card {
+  background: #fff5ed;
+  min-height: 55px;
+  font-weight: 900;
+  font-size: clamp(14px, 4.5cqw, 21px);
+}
+.ng-table .red {
+  color: #cc1644;
+}
+.ng-table .meld {
+  background: #ffe485;
+  box-shadow: inset 0 0 0 2px var(--g);
+}
+.ng-table .dim {
+  opacity: 0.48;
+}
+.ng-table .seat,
+.ng-table .soft {
+  color: white;
+  background: var(--s);
+}
+.ng-table .tag {
+  display: flex;
+  text-transform: none;
+  text-shadow: none;
+  letter-spacing: 0;
+  min-height: 25px;
+  color: #e1d0f2;
+  background: #110a23;
+  font-size: 13px;
+  font-weight: 600;
+}
+.ng-table .gold,
+.ng-table .highlight {
+  background: var(--g);
+}
+.ng-table .pink {
+  background: var(--p);
+}
+.ng-table .lime {
+  background: #b9fb5b;
+}
+.ng-table .switch {
+  min-height: 56px;
+  font-size: 20px;
+}
+.ng-table .center {
+  max-width: 265px;
+  margin-inline: auto;
+}
+.ng-table .back {
+  background: repeating-linear-gradient(135deg, #642896, #642896 6px, #562778 6px, #562778 9px);
+  color: white;
+  border: 2px solid #b888ff;
+}
+.ng-table .trump {
+  font-size: 28px;
+}
+.ng-table .bone {
+  min-width: 46px;
+  font-size: 15px;
+}
+.ng-table .bone.card {
+  min-height: 36px;
+}
+.ng-table .slot {
+  font-size: 14px;
+  min-height: 43px;
+  padding-inline: 2px;
+}
+.ng-table .dice {
+  font-size: clamp(30px, 10cqw, 45px);
+  line-height: 1;
+}
+.ng-table .plot {
+  font-size: 14px;
+  line-height: 1.22;
+  min-height: 54px;
+}
+@container (max-width:360px) {
+  .ng-table .tb-panel {
+    padding: 8px;
+  }
+  .ng-table .tb-row {
+    gap: 4px;
+  }
+  .ng-table .tb-score {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .ng-table .tb-item {
+    padding: 5px 2px;
+    font-size: 13px;
+  }
+  .ng-table .tb-item.dice {
+    font-size: 30px;
+  }
+  .ng-table .tb-item.trump {
+    font-size: 24px;
+  }
+  .ng-table .tb-item.switch {
+    font-size: 16px;
+  }
+  .ng-table .card {
+    min-height: 46px;
+  }
+}
+.ng-table .tb-row.tb-grid {
+  max-width: 396px;
+  margin-inline: auto;
+  gap: 3px;
+  padding: 7px;
+  background: #473267;
+  border-radius: 13px;
+}
+.ng-table .tb-grid .tb-item {
+  box-sizing: border-box;
+  min-height: 0;
+  aspect-ratio: 1;
+  padding: 0;
+  font-size: clamp(14px, 5cqw, 21px);
+  line-height: 1;
+  border: 0;
+  border-radius: 3px;
+  position: relative;
+}
+.ng-table .tb-grid .tb-item:focus-visible,
+.ng-table .tb-grid .tb-item:hover {
+  z-index: 1;
+}
+.ng-table .tb-grid button.tb-item {
+  box-shadow: none;
+}
+.ng-table .tb-grid .stone {
+  border-radius: 50%;
+  box-shadow:
+    inset 0 -4px #160c2840,
+    inset 0 3px #ffffff3b;
+}
+.ng-table .tb-grid .p0 {
+  background: #1d103b;
+  color: #a989fa;
+}
+.ng-table .tb-grid .p2 {
+  background: var(--p);
+}
+.ng-table .tb-grid button.p1,
+.ng-table .tb-grid button.p2 {
+  box-shadow:
+    inset 0 -4px #160c2840,
+    inset 0 3px #ffffff3b;
+}
+.ng-table .tb-grid .winline {
+  background: var(--g);
+  box-shadow: 0 0 13px #ffce6170;
+}
+.ng-table .tb-grid.go {
+  gap: 0;
+}
+.ng-table .tb-grid.go .stone {
+  scale: 0.9;
+}
+.ng-table .tb-grid.go .p0 {
+  scale: 1;
+  background:
+    linear-gradient(#af91f060 0 0) center / 100% 1px no-repeat,
+    linear-gradient(#af91f060 0 0) center / 1px 100% no-repeat;
+  box-shadow: none;
+}
+.ng-table .tb-grid.go button.p0:hover {
+  background-color: #75fbdb60;
+}
+.ng-table .tb-row.draughts {
+  gap: 0;
+}
+.ng-table .tb-grid.draughts .square {
+  border-radius: 0;
+  background: #22143e;
+  color: #110a2a;
+  isolation: isolate;
+}
+.ng-table .tb-grid.draughts .light {
+  background: #7455a2;
+}
+.ng-table .tb-grid.draughts .aqua::before,
+.ng-table .tb-grid.draughts .rose::before {
+  position: absolute;
+  content: "";
+  inset: 10%;
+  border-radius: 50%;
+  background: var(--a);
+  box-shadow:
+    inset 0 -3px #160c2840,
+    inset 0 3px #ffffff3b;
+  z-index: -1;
+}
+.ng-table .tb-grid.draughts .rose::before {
+  background: var(--p);
+}
+.ng-table .tb-grid.draughts button.aqua::before {
+  box-shadow:
+    inset 0 0 0 2px white,
+    0 0 8px #49fee4;
+}
+.ng-table .tb-grid.draughts .chosen::before {
+  background: var(--g);
+}
+.ng-table .tb-grid.draughts .target {
+  background: #835127;
+  color: var(--g);
+}
+.ng-table .tb-grid.race {
+  gap: 2px;
+  max-width: 346px;
+  background: #1d1436;
+}
+.ng-table .tb-grid.race .tb-item {
+  font-size: clamp(11px, 4cqw, 15px);
+}
+.ng-table .tb-grid.race .blank {
+  background: transparent;
+}
+.ng-table .tb-grid.race .star {
+  background: #7455a2;
+  color: var(--g);
+}
+.ng-table .tb-grid.race .lane {
+  opacity: 0.3;
+}
+.ng-table .tb-grid.race .runner {
+  border-radius: 50%;
+  box-shadow:
+    inset 0 -3px #160c2840,
+    inset 0 3px #ffffff3b;
+}
+.ng-table .shell,
+.ng-table .bank {
+  font-size: clamp(16px, 5cqw, 22px);
+  min-height: clamp(52px, 14cqw, 75px);
+  border-radius: 40%;
+  box-shadow: inset 0 4px #28183855;
+}
+.ng-table .bank {
+  border-radius: 23px;
+}
+.ng-table .tb-row.wrap button {
+  padding-inline: 12px;
+}

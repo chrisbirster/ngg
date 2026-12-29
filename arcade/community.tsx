@@ -1,4 +1,5 @@
 import { createSignal, For, Show } from "solid-js";
+import { readSetting, saveSetting } from "./account";
 import "./community.css";
 
 // Fictional profiles and conversations for the homepage preview.
@@ -122,14 +123,14 @@ function work(index: number) {
 
 function remember(key: string, value: number[]) {
   try {
-    localStorage.setItem(key, JSON.stringify(value));
+    saveSetting(key, value);
   } catch {
     /* Keep editing in memory when storage is disabled. */
   }
 }
 function restore(key: string, options: number[], fallback: number[]) {
   try {
-    const val: unknown = JSON.parse(localStorage.getItem(key) || "null");
+    const val: unknown = JSON.parse(readSetting(key) || "null");
     if (
       Array.isArray(val) &&
       val.length >= fallback.length &&
