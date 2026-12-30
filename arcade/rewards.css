@@ -1,0 +1,124 @@
+.rw {
+  --muted: #cec6de;
+  max-width: 1040px;
+  margin: auto;
+  line-height: 1.45;
+}
+.rw-top,
+.rw-panel,
+.rw article {
+  border-radius: 20px;
+  border: 1px solid #ffffff29;
+  background: #201834;
+  padding: clamp(14px, 3vw, 30px);
+  margin: 18px 0;
+}
+.rw-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  background:
+    linear-gradient(110deg, #351755f5, #421873aa 80%),
+    url(/sunset.webp) center/cover;
+}
+.rw small {
+  color: #ffe762;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+}
+.rw-top strong {
+  display: block;
+  font-size: 25px;
+  color: var(--lemon);
+}
+.rw-panel h2 {
+  font:
+    30px Bangers,
+    sans-serif;
+  letter-spacing: 1px;
+}
+.rw p,
+.rw label {
+  color: var(--muted);
+  margin: 8px 0 14px;
+}
+.rw button,
+.rw input {
+  border-radius: 12px;
+  padding: 9px 15px;
+  background: #ffdb44;
+  color: #240f2c;
+  font-weight: 800;
+}
+.rw input {
+  background: #140f21;
+  color: white;
+  display: block;
+  width: 100%;
+  border: 1px solid #8684a2;
+}
+.rw button:disabled {
+  background: #393351;
+  color: #c6bcd9;
+}
+.rw a,
+.rw-row [role="status"] {
+  color: var(--pool);
+  font-weight: 700;
+}
+.rw-row .rw-red {
+  color: #ff91ab;
+}
+.rw-grid,
+.rw-split {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(212px, 100%), 1fr));
+  margin: 12px 0;
+}
+.rw-split {
+  grid-template-columns: repeat(auto-fit, minmax(min(326px, 100%), 1fr));
+}
+.rw-split section {
+  margin: 0;
+}
+.rw article {
+  margin: 0;
+  background: #130e26;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rw article b {
+  font-size: 19px;
+}
+.rw article button {
+  margin-top: auto;
+}
+.rw-item {
+  text-align: center;
+}
+.rw-item > span {
+  font-size: 56px;
+  filter: drop-shadow(0 3px 16px #c650df66);
+}
+.rw-row,
+.rw-ranks li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 10px 0;
+}
+.rw-ranks li {
+  border-bottom: 1px solid #ffffff20;
+  padding-block: 8px;
+  color: var(--muted);
+}
+.rw-ranks a {
+  margin-right: auto;
+}

@@ -40,7 +40,7 @@ The scheduled cleanup removes expired sessions, links, request counters, orphane
 
 ## Client contract
 
-All routes below are relative to `/api/arcade/`. Mutations require the same Origin and a session cookie except for guest creation. Set `X-NGG-Player` to the current player ID to reject stale reads and writes when another tab switches accounts. The header cannot grant access. JSON is required for POST. Errors use `{ "error": "…" }`.
+The separate [social](social.md), [Studio](studio.md), [online play](play.md), [partner](originals.md) and [rewards](launch.md) routes extend these private account APIs. All routes below are relative to `/api/arcade/`. Mutations require the same Origin and a session cookie except for guest creation. Set `X-NGG-Player` to the current player ID to reject stale reads and writes when another tab switches accounts. The header cannot grant access. JSON is required for POST. Errors use `{ "error": "…" }`.
 
 | Route | Request | Result |
 | --- | --- | --- |

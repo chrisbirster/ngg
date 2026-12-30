@@ -1,3 +1,11 @@
+import { videoQueue, videoOrigin, reconcileVideos } from "./video.ts";
+import { originals, originalEvents } from "./originals.ts";
+import { social } from "./social.ts";
+import { play, MatchRoom } from "./play.ts";
+import { studio, gameAsset } from "./studio.ts";
+import { rewards } from "./rewards.ts";
+import { paymentEvent } from "./payments.ts";
+export { MatchRoom };
 import { ArcadeRoom } from "./room.ts";
 import {
   type AccountEnv,
@@ -20,6 +28,7 @@ export { ArcadeRoom };
 interface Env extends AccountEnv {
   ASSETS: Fetcher;
   ROOMS: DurableObjectNamespace<ArcadeRoom>;
+  MATCHES: DurableObjectNamespace;
 }
 
 async function api(request: Request, env: Env, url: URL) {
@@ -27,6 +36,33 @@ async function api(request: Request, env: Env, url: URL) {
   const root = "/api/arcade/";
   if (!url.pathname.startsWith(root)) return error("Unknown endpoint.", 404);
   const path = url.pathname.slice(root.length);
+  if (path === "stripe/events") return paymentEvent(request, env);
+  if (path.startsWith("originals/server/"))
+    return originalEvents(request, env, path.slice("originals/server/".length));
+  const section = /^(social|studio|play|rewards|originals)\/(.*)$/.exec(path);
+  if (section) {
+    const [, area, endpoint] = section;
+    const write = request.method !== "GET" || request.headers.has("Upgrade");
+    if (write && request.headers.get("Origin") !== url.origin) return error("Open NGG on this site.", 403);
+    const user = await identify(request, env.DB, url);
+    if (!user) return error("Start a guest session first.", 401);
+    const current = request.headers.get("X-NGG-Player");
+    if (current !== null && current !== user.playerId)
+      return error("Account changed. Reload this page.", 409);
+    if (write && !(await ipLimit(env.DB, request, area, area === "play" ? 360 : 90, 60))) return throttled();
+    if (
+      user.email &&
+      (await env.DB.prepare("SELECT 1 FROM handles WHERE player_id=? AND suspended=1")
+        .bind(user.playerId)
+        .first())
+    )
+      return error("Community access is suspended.", 403);
+    if (area === "social") return social(request, env, user, endpoint);
+    if (area === "play") return play(request, env, user, endpoint);
+    if (area === "studio") return studio(request, env, user, endpoint);
+    if (area === "originals") return originals(request, env, user, endpoint);
+    return rewards(request, env, user, endpoint);
+  }
   const room = /^rooms\/([0-9a-f]{32})(?:\/(join|move|rematch|entry|socket))?$/.exec(path);
   const file = /^media\/(song|wallpaper)$/.exec(path);
   const save = /^saves\/([a-z0-9-]+)$/.exec(path);
@@ -100,6 +136,10 @@ async function api(request: Request, env: Env, url: URL) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (env.GAME_ORIGIN && url.origin === env.GAME_ORIGIN) {
+      if (env.GAME_ORIGIN === env.AUTH_ORIGIN) return error("Invalid origin.", 403);
+      return gameAsset(request, env);
+    }
     if (url.pathname.startsWith("/api/")) {
       try {
         return await api(request, env, url);
@@ -108,12 +148,33 @@ export default {
         return error("The arcade is temporarily unavailable. Try again.", 503);
       }
     }
-    if (/^\/(?:arcade|profile(?:\/pixelvixen)?)\/?$/.test(url.pathname)) {
-      return env.ASSETS.fetch(new Request(new URL("/", url), request));
+    if (
+      url.pathname === "/" ||
+      /^\/(?:arcade|play|social|studio|shop|events|u\/[a-zA-Z0-9_-]{1,40}|profile(?:\/pixelvixen)?)\/?$/.test(
+        url.pathname
+      )
+    ) {
+      const page = await env.ASSETS.fetch(new Request(new URL("/", url), request));
+      const response = new Response(page.body, page);
+      const host = env.GAME_ORIGIN;
+      const separate = host && new URL(host).origin === host && new URL(host).hostname !== url.hostname;
+      const policy =
+        response.headers.get("Content-Security-Policy") ||
+        "default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' wss: ws:; img-src 'self' data: blob:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'";
+      response.headers.set(
+        "Content-Security-Policy",
+        policy +
+          "; frame-src " +
+          ([separate ? host : "", videoOrigin(env)].filter(Boolean).join(" ") || "'none'")
+      );
+      response.headers.set("Cache-Control", "no-cache");
+      return response;
     }
     return env.ASSETS.fetch(request);
   },
+  queue: videoQueue,
   async scheduled(_controller, env) {
     await cleanup(env.DB);
+    await reconcileVideos(env);
   }
 } satisfies ExportedHandler<Env>;

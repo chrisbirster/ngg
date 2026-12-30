@@ -1,3 +1,9 @@
+import { Platform } from "./platform";
+import { Social } from "./social";
+import { startPresence } from "./social-api";
+import { Studio } from "./studio";
+import { Play } from "./play";
+import { Rewards } from "./rewards";
 import { bootstrap } from "./account";
 import { Member } from "./member";
 import { createSignal, For, Show } from "solid-js";
@@ -240,8 +246,57 @@ const Router = createRouter({
     { path: "/", component: () => <Home /> },
     { path: "/profile", component: () => <Home profile /> },
     { path: "/profile/pixelvixen", component: () => <Home profile /> },
+    {
+      path: "/social",
+      component: () => (
+        <Platform>
+          <Social />
+        </Platform>
+      )
+    },
+    {
+      path: "/u/:handle",
+      component: () => (
+        <Platform>
+          <Social />
+        </Platform>
+      )
+    },
+    {
+      path: "/studio",
+      component: () => (
+        <Platform>
+          <Studio />
+        </Platform>
+      )
+    },
+    {
+      path: "/play",
+      component: () => (
+        <Platform>
+          <Play />
+        </Platform>
+      )
+    },
+    {
+      path: "/events",
+      component: () => (
+        <Platform>
+          <Rewards />
+        </Platform>
+      )
+    },
+    {
+      path: "/shop",
+      component: () => (
+        <Platform>
+          <Rewards />
+        </Platform>
+      )
+    },
     { path: "/arcade", component: Game }
   ]
 });
 await bootstrap();
+startPresence();
 render(() => <Router>{(route) => <>{route.children}</>}</Router>, document.getElementById("app")!);

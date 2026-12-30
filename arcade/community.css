@@ -24,7 +24,7 @@
   .poster p {
     font-size: clamp(18px, 1.48vw, 21px);
   }
-  .lobby .mascot {
+  .lobby .coast .mascot {
     width: min(35%, 32vw);
     right: 10%;
     bottom: 50%;
