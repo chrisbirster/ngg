@@ -1,4 +1,5 @@
 import { createEffect, createSignal, onCleanup, onSettled, Show } from "solid-js";
+import { finishWrites, player } from "./account";
 import "./meme.css";
 
 const presets = [
@@ -125,6 +126,28 @@ export function MemeLab() {
     setBottom(presets[current][1]);
   }
 
+  const [transferError, setTransferError] = createSignal("");
+  async function openStudio() {
+    setTransferError("");
+    try {
+      if (!player) throw new Error();
+      await finishWrites();
+      // Keep the handoff local to this tab until the creator explicitly saves a draft.
+      sessionStorage.setItem(
+        "ngg.studioMeme",
+        JSON.stringify({
+          player: player.playerId,
+          made: Date.now(),
+          png: canvas.toDataURL("image/png"),
+          title: [top(), bottom()].filter(Boolean).join(" • ").slice(0, 80)
+        })
+      );
+      location.assign("/studio?tab=upload&kind=meme&from=lab");
+    } catch {
+      setTransferError("Couldn’t carry this meme into Studio. Save the PNG and upload it later.");
+    }
+  }
+
   function download() {
     const link = document.createElement("a");
     link.href = canvas.toDataURL("image/png");
@@ -177,7 +200,13 @@ export function MemeLab() {
           </svg>
           Save PNG
         </button>
+        <button type="button" disabled={!base()} style={{ "grid-column": "1 / -1" }} onClick={openStudio}>
+          Open in Studio →
+        </button>
       </div>
+      <Show when={transferError()}>
+        <p role="alert">{transferError()}</p>
+      </Show>
     </div>
   );
 }

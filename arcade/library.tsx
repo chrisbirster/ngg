@@ -61,7 +61,9 @@ export function Cinema() {
         <h2>
           <span aria-hidden="true">▶</span> NGG TV
         </h2>
-        <strong>Original shorts</strong>
+        <a href="/studio?kind=video" class="ng-cta" target="_self">
+          Community videos →
+        </a>
       </div>
       <div class="film-grid">
         <For each={films}>

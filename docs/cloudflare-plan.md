@@ -1,10 +1,9 @@
 # NGG on Cloudflare
 
 NGG aims to let players share an arcade through their profiles, invite friends
-into games and publish their own work. The first migration focuses on
-Tic-Tac-Toe. Its release does not require moving existing accounts or media.
+into games and publish their own work. The first migration focused on Tic-Tac-Toe. See the [release checklist](launch.md) for the current implementation, remaining launch gates and external services.
 
-## M0 · What exists on dev
+## M0 · Original Go portal
 
 - The [portal](architecture.md) uses Solid 2 and StyleX. Solid Router is installed,
   but `src/App.tsx` currently selects pages from the browser pathname.
@@ -46,7 +45,11 @@ controls and solo play. Production and native device checks are separate.
 
 The [account Worker](accounts.md) supports guest adoption, browser-bound email links, session rotation, private profile files and game checkpoints. A returning player can request a fresh link in a second browser and reopen a saved room. Run `pnpm dev:arcade:mail` locally. Hosted email and production storage require setup and a separate delivery test.
 
-The [game catalog](arcade-catalog.md) documents the additional bot and solo games and the NGG TV starter library. Private profile customization and curated videos are available. Public publishing, native apps, shared invites beyond Tic-Tac-Toe and moderation remain separate milestones.
+The [game catalog](arcade-catalog.md) documents the additional bot and solo games and the NGG TV starter library. Private profile customization and curated videos are available.
+
+## M3–M14 · Platform implementation
+
+The web arcade adds [online variants](play.md), [Originals](originals.md), [community](social.md), [Studio](studio.md), and [rankings, cosmetics and creator earnings](launch.md). The [StingJS project](../mobile/README.md) targets a first native game. Provider provisioning, hosted verification, mobile builds and distribution are separate steps. The acceptance checks below describe the release goals.
 
 ## Milestone acceptance checks
 

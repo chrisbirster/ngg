@@ -1,6 +1,6 @@
 import { createSignal, For, onCleanup, onSettled, Show } from "solid-js";
 import { games, type GameID } from "./catalog";
-import { face, friendFace, friends, Stamp, topEight } from "./community";
+import { face, friendFace, friends, Stamp, topEight, ProfileSocial } from "./community";
 import { loadMedia, saveMedia, validateMedia, type MediaSlot } from "./profileMedia";
 import { readSetting, saveSetting, player, displayName, syncStatus, flush } from "./account";
 import "./profile.css";
@@ -386,90 +386,92 @@ export function PlayerProfile(p: { launch: (game: GameID) => void }) {
               </For>
             </div>
           </section>
-          <section class="pv-box pv-friends">
-            <div class="pv-heading">
-              <h2>
-                <Stamp kind="heart" />
-                My Top 8
-              </h2>
-              {editButton("Top 8")}
-            </div>
-            <div class="friend-grid">
-              <For each={order()}>
-                {(id) => (
-                  <button
-                    class="friend"
-                    onClick={() => {
-                      setMember(id);
-                      visitor.showModal();
-                    }}
-                  >
-                    <span class="portrait-ring">
-                      <img alt="" src={friendFace(id)} />
-                      <i class={["Offline", "Away"].includes(friends[id][1]) ? "asleep" : ""} />
-                    </span>
-                    {friends[id][0]}
-                  </button>
+          <Show when={sample} fallback={<ProfileSocial />}>
+            <section class="pv-box pv-friends">
+              <div class="pv-heading">
+                <h2>
+                  <Stamp kind="heart" />
+                  My Top 8
+                </h2>
+                {editButton("Top 8")}
+              </div>
+              <div class="friend-grid">
+                <For each={order()}>
+                  {(id) => (
+                    <button
+                      class="friend"
+                      onClick={() => {
+                        setMember(id);
+                        visitor.showModal();
+                      }}
+                    >
+                      <span class="portrait-ring">
+                        <img alt="" src={friendFace(id)} />
+                        <i class={["Offline", "Away"].includes(friends[id][1]) ? "asleep" : ""} />
+                      </span>
+                      {friends[id][0]}
+                    </button>
+                  )}
+                </For>
+              </div>
+            </section>
+            <section class="pv-box pv-book">
+              <div class="pv-heading">
+                <h2>
+                  <Stamp kind="chat" />
+                  Guestbook
+                </h2>
+                <button class="pv-edit" onClick={() => note.showModal()}>
+                  <Glyph icon="edit" />
+                  Leave a note
+                </button>
+              </div>
+              <For each={notes()}>
+                {(body, i) => (
+                  <div class="pv-note">
+                    <img src="/bongo.webp" alt="" />
+                    <div>
+                      <strong>You</strong> <small>On this device</small>
+                      <p>{body}</p>
+                    </div>
+                    <button
+                      class="pv-edit"
+                      aria-label="Delete note"
+                      onClick={() => {
+                        const rest = notes().filter((_, idx) => idx !== i());
+                        setNotes(rest);
+                        persist("notes", rest);
+                      }}
+                    >
+                      <Glyph icon="close" />
+                    </button>
+                  </div>
                 )}
               </For>
-            </div>
-          </section>
-          <section class="pv-box pv-book">
-            <div class="pv-heading">
-              <h2>
-                <Stamp kind="chat" />
-                Guestbook
-              </h2>
-              <button class="pv-edit" onClick={() => note.showModal()}>
-                <Glyph icon="edit" />
-                Leave a note
-              </button>
-            </div>
-            <For each={notes()}>
-              {(body, i) => (
-                <div class="pv-note">
-                  <img src="/bongo.webp" alt="" />
-                  <div>
-                    <strong>You</strong> <small>On this device</small>
-                    <p>{body}</p>
+              <For each={entries}>
+                {(entry) => (
+                  <div class="pv-note">
+                    <img src={friendFace(entry.id)} alt="" />
+                    <div>
+                      <strong>{friends[entry.id][0]}</strong> <small>{entry.when}</small>
+                      <p>{entry.body}</p>
+                    </div>
+                    <button
+                      aria-label={"Like note by " + friends[entry.id][0]}
+                      aria-pressed={likes().includes(entry.id) ? "true" : "false"}
+                      onClick={() =>
+                        setLikes((old) =>
+                          old.includes(entry.id) ? old.filter((n) => n !== entry.id) : [...old, entry.id]
+                        )
+                      }
+                    >
+                      <Glyph icon="heart" />
+                    </button>
                   </div>
-                  <button
-                    class="pv-edit"
-                    aria-label="Delete note"
-                    onClick={() => {
-                      const rest = notes().filter((_, idx) => idx !== i());
-                      setNotes(rest);
-                      persist("notes", rest);
-                    }}
-                  >
-                    <Glyph icon="close" />
-                  </button>
-                </div>
-              )}
-            </For>
-            <For each={entries}>
-              {(entry) => (
-                <div class="pv-note">
-                  <img src={friendFace(entry.id)} alt="" />
-                  <div>
-                    <strong>{friends[entry.id][0]}</strong> <small>{entry.when}</small>
-                    <p>{entry.body}</p>
-                  </div>
-                  <button
-                    aria-label={"Like note by " + friends[entry.id][0]}
-                    aria-pressed={likes().includes(entry.id) ? "true" : "false"}
-                    onClick={() =>
-                      setLikes((old) =>
-                        old.includes(entry.id) ? old.filter((n) => n !== entry.id) : [...old, entry.id]
-                      )
-                    }
-                  >
-                    <Glyph icon="heart" />
-                  </button>
-                </div>
-              )}
-            </For>
-          </section>
+                )}
+              </For>
+            </section>
+          </Show>
         </div>
       </div>
       <dialog ref={editor} class="game-popup pv-popup" aria-label="Customize profile">
@@ -479,7 +481,7 @@ export function PlayerProfile(p: { launch: (game: GameID) => void }) {
         </div>
         <div class="popup-body">
           <div class="pv-tabs">
-            <For each={sections}>
+            <For each={sections.filter((s) => sample || s !== "Top 8")}>
               {(name) => (
                 <button
                   aria-pressed={tab() === name ? "true" : "false"}
@@ -588,7 +590,7 @@ export function PlayerProfile(p: { launch: (game: GameID) => void }) {
               />
             </label>
             <small>MP3, WAV, M4A, AAC or OGG up to 20 MB</small>
-            <p>Visitors press play to start the music.</p>
+            <p>Your uploaded music stays private.</p>
           </Show>
           <Show when={tab() === "Top 8"}>
             <p role="status">

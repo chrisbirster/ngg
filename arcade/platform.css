@@ -1,0 +1,201 @@
+.ng-platform {
+  min-height: 100svh;
+  background: radial-gradient(ellipse at top left, #402258 0%, transparent 58%), #100c21;
+  color: #fffbff;
+  --pink: #ff4ea2;
+  --pool: #5cfcf6;
+  --lemon: #ffdf39;
+  --ink: #100925;
+}
+.ng-head {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2vw, 28px);
+  background: #110b21;
+  height: 72px;
+  padding: 0 max(4%, (100vw - 1180px)/2);
+  font-weight: 700;
+}
+.ng-head .lobby-logo {
+  margin-right: auto;
+}
+.ng-head .member {
+  display: flex;
+  align-items: center;
+}
+.ng-content {
+  margin-inline: auto;
+  padding: 24px 0 75px;
+  min-height: 65svh;
+  width: min(1180px, 92%);
+}
+.ng-content h1 {
+  font-family: "Bangers", sans-serif;
+  letter-spacing: 1px;
+  font-size: clamp(36px, 5vw, 60px);
+  line-height: 1.08;
+  margin: 0 0 10px;
+}
+.ng-strip,
+.lobby .ng-strip {
+  background: #17122c;
+  border-bottom: 1px solid #ffffff2b;
+  display: block;
+  margin: 0;
+  max-width: 100%;
+  width: 100%;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 0;
+}
+.ng-strip > div {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  margin: auto;
+  gap: 8px;
+  width: min(90%, 1100px);
+  min-width: max-content;
+}
+.ng-strip a {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font:
+    bold 15px "Outfit Variable",
+    sans-serif;
+  white-space: nowrap;
+  padding: 11px 12px;
+  border-bottom: 3px solid transparent;
+}
+.ng-strip a span {
+  font-size: 18px;
+  color: #53fcfc;
+}
+.ng-strip a:nth-child(3n + 2) span {
+  color: #ff6eb4;
+}
+.ng-strip a:nth-child(3n) span {
+  color: #ffd347;
+}
+.ng-strip a:hover,
+.ng-strip a[aria-current] {
+  color: #fff7b1;
+  border-color: #ff4ea2;
+  background: #ff4ea211;
+}
+.ng-originals {
+  display: grid;
+  grid-template-columns: 0.85fr 1fr 1fr;
+  gap: 18px;
+  align-items: center;
+  margin-block: 34px;
+}
+.ng-originals h2 {
+  font:
+    32px Bangers,
+    sans-serif;
+  letter-spacing: 1px;
+}
+.ng-originals a {
+  font-size: 21px;
+  line-height: 1.2;
+  font-weight: 900;
+  background: linear-gradient(105deg, #442754, #773040);
+  padding: 18px;
+  border-radius: 16px;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  border: 1px solid #ffffff40;
+}
+.ng-originals .football {
+  background: linear-gradient(105deg, #262150, #085562);
+}
+.ng-originals a:hover {
+  border-color: #5cfcf6;
+}
+.ng-originals span {
+  margin-left: auto;
+}
+.ng-originals i {
+  font-style: normal;
+  font-size: 38px;
+}
+.ng-originals small {
+  display: block;
+  font-size: 14px;
+  color: #e4d7ec;
+  font-weight: 500;
+  margin-top: 4px;
+}
+.game-box .ng-online,
+.ng-cta {
+  display: block;
+  width: fit-content;
+  color: #7bffff;
+  font-size: 14px;
+  font-weight: 700;
+}
+.game-box .ng-online {
+  padding: 0 12px 12px;
+}
+.ng-online:hover,
+.ng-cta:hover {
+  text-decoration: underline;
+}
+@media (max-width: 770px) {
+  .ng-originals {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .ng-head {
+    font-size: 14px;
+    height: 60px;
+  }
+  .ng-head .lobby-logo {
+    font-size: 26px;
+  }
+  .ng-head .member {
+    max-width: 30%;
+    overflow: hidden;
+  }
+  .ng-strip > div {
+    gap: 0;
+  }
+  .ng-strip a {
+    padding: 9px 10px;
+    font-size: 14px;
+  }
+}
+
+/* Keep the main arcade menu on wide screens and all destinations visible on phones. */
+@media (min-width: 981px) {
+  .lobby .ng-strip a:is([href="/social"], [href="/social?tab=forums"], [href="/studio"]) {
+    display: none;
+  }
+  .lobby .ng-strip > div {
+    max-width: 760px;
+  }
+}
+@media (max-width: 770px) {
+  nav.ng-strip > div {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    width: 100%;
+    min-width: 0;
+    gap: 0;
+  }
+  nav.ng-strip a {
+    padding: 5px 0;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: clamp(11px, 3vw, 14px);
+    gap: 1px;
+  }
+  nav.ng-strip a span {
+    font-family: sans-serif;
+    line-height: 1.2;
+  }
+}

@@ -23,6 +23,9 @@ importers:
       solid-js:
         specifier: 2.0.6
         version: 2.0.6
+      stripe:
+        specifier: 23.4.0
+        version: 23.4.0(@types/node@24.13.4)
     devDependencies:
       '@cloudflare/workers-types':
         specifier: 5.20261223.1
@@ -1218,6 +1221,15 @@ packages:
     resolution: {integrity: sha512-UXWMKhLOwVKb728IUtQPXxfYU+usdybtUrK/8uGE8CQMvrhOpwvzDBwj0QhSL7MQc7vIsISBG8VQ8+IDQxpfQA==}
     engines: {node: '>=0.10.0'}
 
+  stripe@23.4.0:
+    resolution: {integrity: sha512-9TCSxe0M1pQheiq1CwF0at7AOLZn3FWQma5KOk3k239jNZRMbknTsMeNPQO2xCxXEzDAoYn9LNznScfroZq91A==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@types/node': '>=20'
+    peerDependenciesMeta:
+      '@types/node':
+        optional: true
+
   styleq@0.2.1:
     resolution: {integrity: sha512-L0TR0NQb+X4/ktDEKmjWyp27gla+LUYi/by5k5SjKXf6/pvZP7wbwEB5J+tqxdFVPgzbsuz+d4RTScO/QZquBw==}
 
@@ -2288,6 +2300,10 @@ snapshots:
       seroval-plugins: 1.9.4(seroval@1.9.11)
 
   source-map-js@1.2.1: {}
+
+  stripe@23.4.0(@types/node@24.13.4):
+    optionalDependencies:
+      '@types/node': 24.13.4
 
   styleq@0.2.1: {}
 
